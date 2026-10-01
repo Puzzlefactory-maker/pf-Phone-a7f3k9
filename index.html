@@ -211,6 +211,25 @@
   }
   #guest { flex:1; display:flex; flex-direction:column; min-height:0; position:relative; overflow:hidden; }
 
+  /* 이 폰을 쓸 지점 고르기 — 고르기 전에는 내용이 전혀 보이지 않는다 */
+  #pickBranch { position:absolute; top:0; right:0; bottom:0; left:0; z-index:70; background:#16b364;
+    display:none; align-items:center; justify-content:center; padding:22px; }
+  #pickBranch.show { display:flex; }
+  .bp-card { width:100%; max-width:360px; max-height:100%; overflow:auto; background:#fff;
+    border-radius:18px; padding:20px 16px; box-shadow:0 12px 40px rgba(0,0,0,.25); }
+  .bp-logo { width:56px; height:56px; margin:0 auto 12px; border-radius:18px; background:#16b364;
+    display:flex; align-items:center; justify-content:center; }
+  .bp-logo svg { width:30px; height:30px; }
+  .bp-title { font-size:17px; font-weight:800; text-align:center; color:#141414; }
+  .bp-sub { font-size:12px; color:#8a97a5; text-align:center; margin:6px 0 16px; line-height:1.55; }
+  .bp-row { display:flex; align-items:center; gap:10px; padding:13px 12px; border-radius:12px;
+    cursor:pointer; border:1px solid #e3e7ec; margin-bottom:8px; }
+  .bp-row:hover { background:#f1fbf5; border-color:#16b364; }
+  .bp-name { font-size:15.5px; font-weight:700; flex:1; min-width:0; color:#141414; }
+  .bp-cnt { font-size:12px; color:#8a97a5; font-weight:500; }
+  .bp-go { font-size:12px; color:#0a7cff; font-weight:700; white-space:nowrap; }
+  .bp-foot { font-size:11px; color:#a8b4c0; text-align:center; margin-top:12px; line-height:1.5; }
+
   /* ===== 모드 표시 / 토스트 / 확인창 ===== */
   .mode-pill { position:absolute; top:6px; left:50%; transform:translateX(-50%); z-index:60;
     background:#22303c; color:#fff; font-size:11px; padding:4px 12px; border-radius:12px; display:none; }
@@ -507,6 +526,19 @@
     </div>
   </div>
 
+  <!-- 이 폰을 쓸 지점 고르기 -->
+  <div id="pickBranch">
+    <div class="bp-card">
+      <div class="bp-logo">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+      </div>
+      <div class="bp-title">이 폰을 쓸 지점을 고르세요</div>
+      <div class="bp-sub">고른 지점의 내용만 보입니다.<br>이 기기에만 저장되며, 나중에 바꿀 수 없습니다.</div>
+      <div id="branchList"></div>
+      <div class="bp-foot">잘못 골랐다면 주소 끝에 <b>?reset=1</b> 을 붙여 다시 여세요.</div>
+    </div>
+  </div>
+
   <!-- ============ 관리자 패널 ============ -->
   <div id="adminOverlay">
     <div class="admin-header">
@@ -677,6 +709,97 @@ function normalize(){
   });
 }
 
+/* ---------- 이 폰의 지점 잠금 ----------
+   폰 한 대는 한 지점만 본다. 처음 실행할 때 고르고, 그 뒤에는 바꿀 수 없다.
+   다른 지점 내용은 손님 화면에도 관리자 화면에도 나오지 않는다.
+   (바꿔야 하면 주소 끝에 ?reset=1 을 붙여 이 기기 설정을 초기화한다) */
+const BRANCH_KEY = 'cs_phone_branch';
+let branchLock = null;      /* {id, name} — 기기마다 따로 저장된다 */
+function cookieSet(name, val){
+  try { document.cookie = name + '=' + encodeURIComponent(val) + ';path=/;max-age=34560000'; } catch(e){}
+}
+function cookieGet(name){
+  try {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  } catch(e){ return ''; }
+}
+/* localStorage 가 비어 있으면 쿠키에서 꺼내 되살린다 */
+function keepRead(key){
+  let v = '';
+  try { v = localStorage.getItem(key) || ''; } catch(e){}
+  if(v) return v;
+  v = cookieGet(key);
+  if(v){ try { localStorage.setItem(key, v); } catch(e){} }
+  return v;
+}
+function keepWrite(key, v){
+  try { if(v) localStorage.setItem(key, v); else localStorage.removeItem(key); } catch(e){}
+  cookieSet(key, v || '');
+}
+function loadBranch(){
+  try { const v = JSON.parse(keepRead(BRANCH_KEY)); branchLock = (v && typeof v === 'object') ? v : null; }
+  catch(e){ branchLock = null; }
+}
+function saveBranch(){ keepWrite(BRANCH_KEY, branchLock ? JSON.stringify(branchLock) : ''); }
+function setBranch(c1){ branchLock = { id:c1.id, name:c1.name }; saveBranch(); }
+function lockedC1(){
+  if(!branchLock || !data) return null;
+  const byId = (data.tree || []).find(c => c.id === branchLock.id);
+  if(byId){
+    if(branchLock.name !== byId.name){ branchLock.name = byId.name; saveBranch(); }
+    return byId;
+  }
+  const byName = (data.tree || []).find(c => c.name === branchLock.name);
+  if(byName){ branchLock = { id:byName.id, name:byName.name }; saveBranch(); return byName; }
+  return null;
+}
+/* PC(편집용)에서는 잠그지 않는다 — 제작자는 전체를 봐야 한다 */
+function branchLocked(){ return !isWide() && !!lockedC1(); }
+function treeMinDepth(){ return branchLocked() ? 1 : 0; }
+function enforceBranchLock(){
+  const lk = branchLocked() ? lockedC1() : null;
+  if(!lk) return;
+  if(treePath[0] !== lk.id){ treePath = [lk.id]; adminSection = ''; }
+}
+function suspectAllowed(hit){
+  const lk = branchLocked() ? lockedC1() : null;
+  return !lk || (hit && hit.c1.id === lk.id);
+}
+/* 이 폰을 쓸 지점 고르기 — 지점 이름만 보여준다 (내용은 나오지 않는다) */
+function renderBranchPicker(){
+  const box = $('#pickBranch'), list = $('#branchList');
+  if(!box || !list) return;
+  list.innerHTML = '';
+  (data.tree || []).forEach(c1 => {
+    const subs = (c1.children || []).length;
+    const ppl = (c1.children || []).reduce((a,b) => a + (b.suspects || []).length, 0);
+    const row = document.createElement('div');
+    row.className = 'bp-row';
+    row.innerHTML = '<div class="bp-name">' + esc(c1.name) +
+      '<div class="bp-cnt">테마 ' + subs + '개 · 용의자 ' + ppl + '명</div></div>' +
+      '<span class="bp-go">이 지점으로</span>';
+    row.onclick = () => {
+      setBranch(c1);
+      box.classList.remove('show');
+      fixSuspectForBranch();
+      treePath = [c1.id];
+      openAdmin();
+      toast('“' + c1.name + '” 지점으로 설정했습니다');
+    };
+    list.appendChild(row);
+  });
+  box.classList.add('show');
+}
+/* 손님 화면에 열려 있는 용의자가 잠긴 지점 밖이면 지점 안쪽으로 옮긴다 */
+function fixSuspectForBranch(){
+  const hit = findSuspect(curSuspectId);
+  if(hit && suspectAllowed(hit)) return;
+  const first = allowedSuspects()[0];
+  curSuspectId = first ? first.s.id : '';
+  saveLast();
+}
+
 /* ---------- 분류 찾기 ---------- */
 function allSuspects(){
   const out = [];
@@ -686,10 +809,15 @@ function allSuspects(){
 function findSuspect(id){
   return allSuspects().find(x => x.s.id === id) || null;
 }
+/* 이 폰에서 볼 수 있는 용의자 (지점이 잠겨 있으면 그 지점 안쪽만) */
+function allowedSuspects(){
+  const lk = branchLocked() ? lockedC1() : null;
+  return lk ? allSuspects().filter(x => x.c1.id === lk.id) : allSuspects();
+}
 function curSus(){
   const hit = findSuspect(curSuspectId);
-  if(hit) return hit.s;
-  const first = allSuspects()[0];
+  if(hit && suspectAllowed(hit)) return hit.s;
+  const first = allowedSuspects()[0];
   if(first){ curSuspectId = first.s.id; saveLast(); return first.s; }
   return null;
 }
@@ -1090,6 +1218,7 @@ const SEC_NAME = { recents:'최근기록', contacts:'연락처' };
 function renderAdmin(){
   const body = $('#adminBody'), L = $('#aLeft'), R = $('#aRight');
   const keepBody = body.scrollTop, keepL = L.scrollTop, keepR = R.scrollTop;
+  enforceBranchLock();          /* 잠긴 지점 밖으로는 나가지 못한다 */
   const sus = findSus();
   if(!sus) adminSection = '';
 
@@ -1112,7 +1241,8 @@ function crumbHtml(){
   if(c1) txt = '[' + esc(c1.name) + ']';
   if(c2) txt += '<span class="sep">›</span>{' + esc(c2.name) + '}';
   if(s)  txt += '<span class="sep">›</span>(' + esc(s.name) + ')';
-  const up = treePath.length ? '<button class="btn btn-ghost btn-sm" data-act="up">↑ 상위 폴더</button>' : '';
+  const up = treePath.length > treeMinDepth()
+    ? '<button class="btn btn-ghost btn-sm" data-act="up">↑ 상위 폴더</button>' : '';
   return '<div class="crumb">' + up + '<div class="crumb-txt">' + txt + '</div></div>';
 }
 function treeHtml(){
@@ -1144,6 +1274,10 @@ function treeHtml(){
     '<h3>지금 손님 화면</h3>' +
     '<div class="kv" style="font-size:13.5px;color:#22303c;font-weight:700">' +
       (cur ? esc(pathLabel(cur.c1, cur.c2, cur.s)) : '선택된 용의자가 없습니다') + '</div>' +
+    (branchLocked()
+      ? '<div class="hint" style="margin-top:6px">이 폰은 <b>' + esc(lockedC1().name) + '</b> 지점 전용입니다. ' +
+        '다른 지점 내용은 보이지 않습니다.<br>바꾸려면 주소 끝에 <b>?reset=1</b> 을 붙여 다시 여세요.</div>'
+      : '') +
     '<div class="hint">손님에게 넘기기 전에 위쪽 “손님 모드” 버튼을 눌러 주세요. ' +
       '손님 모드에서는 ⋮ 버튼이 눌려도 아무 일도 하지 않습니다.</div>' +
   '</div>' +
@@ -1306,8 +1440,11 @@ function toolsHtml(){
   return '' +
   '<div class="admin-section">' +
     '<h3>도구</h3>' +
+    '<button class="btn btn-primary btn-block" data-act="exportHtml">📦 배포용 index.html 만들기</button>' +
+    '<div class="hint" style="margin-bottom:12px">지금 폰에 들어있는 내용을 그대로 담은 <b>새 index.html</b> 을 내려받습니다.<br>' +
+      '깃허브(또는 Netlify)에 올려둔 index.html 을 이 파일로 <b>덮어쓰면</b> 모든 폰이 이 내용으로 바뀝니다.</div>' +
     '<div class="row-actions">' +
-      '<button class="btn btn-ghost btn-sm" data-act="export">내용 내보내기(.json)</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="export">내용만 내보내기(.json)</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="import">내용 불러오기</button>' +
       '<button class="btn btn-danger btn-sm" data-act="reset">파일 내용으로 되돌리기</button>' +
     '</div>' +
@@ -1338,7 +1475,8 @@ function adminClick(e){
 
   switch(act){
     case 'up':
-      treePath.pop(); adminSection = ''; renderAdmin(); return;
+      if(treePath.length > treeMinDepth()) treePath.pop();
+      adminSection = ''; renderAdmin(); return;
     case 'openc1': treePath = [id]; adminSection = ''; renderAdmin(); return;
     case 'openc2': treePath = [treePath[0], id]; adminSection = ''; renderAdmin(); return;
     case 'opensus':
@@ -1425,6 +1563,7 @@ function adminClick(e){
       break;
     }
 
+    case 'exportHtml': exportHtml(); return;
     case 'export': exportJson(); return;
     case 'import': $('#fileIn').click(); return;
     case 'reset':
@@ -1498,6 +1637,68 @@ function adminInput(e){
 }
 
 /* ----- 내보내기 / 불러오기 ----- */
+/* ----- 배포용 index.html 만들기 -----
+   지금 내용을 파일 안(EMBEDDED_DATA)에 심은 새 index.html 을 내려받는다.
+   서버에 올려둔 index.html 을 이 파일로 덮어쓰면 모든 폰이 같은 내용으로 맞춰진다. */
+const MARK_S = '/*__CS_DATA_START__';
+const MARK_E = '/*__CS_DATA_END__*/';
+function downloadFile(name, text, mime){
+  const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function newVersion(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + '-' +
+         p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+}
+/* 서버가 없을 때(파일을 직접 열었을 때)는 지금 열려 있는 화면의 소스를 쓴다 */
+function selfHtml(){
+  const root = document.documentElement.cloneNode(true);
+  ['#recentList','#contactList','#aLeft','#aRight','#branchList'].forEach(sel => {
+    const el = root.querySelector(sel); if(el) el.innerHTML = '';
+  });
+  const off = (sel, cls) => { const el = root.querySelector(sel); if(el) el.classList.remove(cls); };
+  off('#adminOverlay','active'); off('#adminBody','sec-open'); off('#pickBranch','show');
+  off('#modePill','show'); off('#confirmBox','show'); off('#toast','show'); off('#btnPadBack','on');
+  root.querySelectorAll('.pane.on, .nav-item.on').forEach(el => el.classList.remove('on'));
+  const t = root.querySelector('#toast'); if(t) t.textContent = '';
+  const n = root.querySelector('#padNum'); if(n) n.textContent = '';
+  const sb = root.querySelector('#padSub'); if(sb) sb.textContent = '';
+  const g = root.querySelector('#padGrid'); if(g) g.innerHTML = '';
+  return '<!DOCTYPE html>\n' + root.outerHTML + '\n';
+}
+function buildHtmlFrom(tpl){
+  const i = tpl.indexOf(MARK_S), j = tpl.indexOf(MARK_E);
+  if(i < 0 || j <= i) return null;
+  const ver = newVersion();
+  const json = JSON.stringify(data, null, 1).replace(/<\//g, '<\\/');
+  const block = MARK_S + ' 아래 두 줄이 이 파일에 들어있는 기본 내용입니다. */\n' +
+    'const DATA_VERSION = ' + JSON.stringify(ver) + ';\n' +
+    'const EMBEDDED_DATA = ' + json + ';\n';
+  return { html: tpl.slice(0, i) + block + tpl.slice(j), version: ver };
+}
+function finishExportHtml(built){
+  if(!built){ toast('파일을 만들 수 없습니다'); return; }
+  downloadFile('index.html', built.html, 'text/html;charset=utf-8');
+  toast('새 index.html 저장됨 · 버전 ' + built.version);
+}
+function exportHtml(){
+  if(location.protocol.indexOf('http') !== 0){
+    askConfirm('지금 화면에 열려 있는 상태로 파일을 만듭니다.\n' +
+      '기능이 바뀐 파일을 새로 받았다면 먼저 새로고침 후에 만들어 주세요.',
+      () => finishExportHtml(buildHtmlFrom(selfHtml())), '만들기');
+    return;
+  }
+  fetch('./index.html?_ex=' + Date.now(), { cache:'no-store' })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(tpl => finishExportHtml(buildHtmlFrom(tpl)))
+    .catch(() => finishExportHtml(buildHtmlFrom(selfHtml())));
+}
+
 function exportJson(){
   const blob = new Blob([JSON.stringify(data, null, 1)], { type:'application/json' });
   const a = document.createElement('a');
@@ -1534,8 +1735,9 @@ function toast(msg){
   toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
 }
 let confirmCb = null;
-function askConfirm(msg, cb){
+function askConfirm(msg, cb, label){
   $('#confirmMsg').innerHTML = esc(msg).replace(/\n/g, '<br>');
+  $('#confirmYes').textContent = label || '삭제';
   confirmCb = cb;
   $('#confirmBox').classList.add('show');
 }
@@ -1595,16 +1797,33 @@ $('#adminBody').addEventListener('change', adminInput);
 /* ============================================================
    시작
    ============================================================ */
+/* 주소 끝에 ?reset=1 을 붙여 열면 이 기기에 저장된 내용·지점 설정·캐시를 모두 지운다 */
+function handleReset(){
+  if(!/[?&]reset=1/.test(location.search)) return;
+  try { [STORE_KEY, VER_KEY, LAST_KEY, SEEN_KEY, BRANCH_KEY].forEach(k => localStorage.removeItem(k)); } catch(e){}
+  try { [LAST_KEY, BRANCH_KEY].forEach(k => { document.cookie = k + '=;path=/;max-age=0'; }); } catch(e){}
+  try { if(window.caches && caches.keys) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); } catch(e){}
+  try {
+    if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+      navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+    }
+  } catch(e){}
+}
 function boot(){
+  handleReset();
   loadData();
+  loadBranch();
   buildPad();
 
   const last = readLast();
   if(last && findSuspect(last)) curSuspectId = last;
-  else { const f = allSuspects()[0]; curSuspectId = f ? f.s.id : ''; }
+  fixSuspectForBranch();
 
   const wide = isWide();
   renderGuest();
+
+  /* 폰에서 처음 켤 때는 이 폰이 쓸 지점을 먼저 고른다 (고르기 전에는 내용이 보이지 않는다) */
+  if(!wide && !lockedC1() && (data.tree || []).length){ renderBranchPicker(); return; }
 
   /* 처음 설치한 기기, 또는 PC(편집용)에서는 관리자 화면으로 시작한다 */
   if(isFirstRun() || wide) openAdmin();
