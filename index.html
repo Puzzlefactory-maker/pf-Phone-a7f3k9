@@ -1,140 +1,276 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="전화">
-<meta name="theme-color" content="#f5f5f5">
-<link rel="apple-touch-icon" href="./icons/icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-192.png">
-<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAa2SURBVHhe7d3Pq1RlHMdx/6hW7Vy1atcmF0G0iBa5yYUIQdDCNm4kCAQJXNTmbkQQokW4UUIJMSS0UEOuxMWQtKSMmPiIA9fnOHfmOT+eOd/v5/2F1ybynlk875nzc+bQa1feXgCuDpX/AXBCALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALCWNoBPfvlice2Pm4vH//61GGP++e/Z87935v7O4vXv3+lsDzGlDODyo+vl+h117j7dXRy++l5nu4gnXQAn75wt1+sks/Pbt51tI550Adz68165VicZ7RKV20Y86QLQwmw1b13/qLN9xJIugJbz4U+fdbaPWAhgwOhMU7l9xJIugLFOe24yn//6dWf7iCVdAA/+3ivX6WTz5e75zvYRCwEMmAt7lzrbRyzpAtDV2lajC27l9hELAQyYG09+7mwfsaQL4Lvfr5brdLLR7la5fcSSLgDtl7cargbHly4A3a3Zco7cON55DYgjXQAnbp8u1+ikc+reuc5rQBzpAtA7csvRMUf5GhBHugB0n37L0ZXn8jUgjnQByMNnj8p1OulwHBBXygBaXgvQcBwQV8oA9LRWy+GKcFwpA9A7csvR9QAelI8pZQDv3/y0XKOTz7s/ftx5HZi/lAHo3bjlo5EaRVe+DsxfygCk9YEwAcSUNoCWxwH6tHnj2ged14D5SxtAyyvCXz242Nk+YkgbgLR4Pli3RPPuH1fqAKZ+NkCL/80fjna2izhSBzDlcQCLP4fUAWiBTjEs/jxSByBjnw5l8eeSPgB9e9tYw+LPJ30Aej5gjKvCLP6c0gcg3zy8XK7nqmHx52URgL7Fue+w+HOzCEA3x/V5SozFn59FAFL7kAyL34NNADX3BukWCha/B5sApObWCH79xYNVADWfAvqxvfLfIx+rAKTmU4CfQMrPLoCaTwGdOeJh99zsApCaX5Lnd8Byswzg2K1T5TpfObqNgt8DzssyAKm5S5RfgsnLNgAdC9TcJMeuUE62AYh+5nTTYVcoJ+sAau8R0q4QZ4VysQ5Aag6INXwFSi72AUjNaVHNyTtnO38DMRHAi4fnaw6I9f/yZbg5EMALtV+homMHvhArPgLYp+Y+IY1umNMzx+XfQRwEsI8Wsx6EqRkdP3BmKC4CKGjfvuZ4QMNPJMVFAK9QezygubB3qfN3MH8EsELt8YCGCOIhgBX6HA9oFA7HBHEQwAF070+f3xjQ2aHWD9XrGeblBb27T3efX6zj3qX1CGCNPgfFGl0naPUL8rpTddXodeib8RRE6ygjIIAN6N21TwT6N7rXqPx7Yzpzf6fc7IGj3Todq+h5Z/2wn/vFPALY0JBvmZ7qWYLaxb9utOukB4VEN/3p75+4fbrZJ9k2EECFg3Y11o3edcc8OB578a8bHV9k/LQggEo1D9GUo3fWMW6daL34l5Px0VAC6GHIAtQ++JBvnRuy7TFGu0Tla4qMAHoackyg0ZmZ2l2KbS9+TbYHgghgAJ3h6XN2aDm6xrDpt8/NYfFrst33RAADaXemz8Wy/aN964MuWs1l8Wt0HFO+vsgIYAQ6TTg0An2SaKGXZ4rmtPg1BIBX0lVWvZMPHZ2LXz5uObfFryEArKR3bx0kjjFjxDTFEADW0qnCobtEcx0CwEZ0UKu7QrMNAWBj2iWq/XG+uQ8BoJpOlergNsMQAHrRp4Fuphty4WwOQwAYRKdLa7+KcU5DABiFdov6PHO87SEAjEa7RfoKlpqvaN/2EABGpxB0U1yETwQCwKTmHgIBoAmFMMcLaQSApnRFWY9hzuU4gQCwNTpzpIfrt3ktgQdisHXLg2Y9Vtn6pjt9GpWvJzICSEAP5Ogqc4sLbPoyrXL7kRFAQtpV0ju19tfHPKOkT5xyW9ERgAl9SigMPWWm4wjFsemxxKrHNTMgALxEj2NqN2cp89ciCgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHA2v+qm5aMjUMEGgAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAa2SURBVHhe7d3Pq1RlHMdx/6hW7Vy1atcmF0G0iBa5yYUIQdDCNm4kCAQJXNTmbkQQokW4UUIJMSS0UEOuxMWQtKSMmPiIA9fnOHfmOT+eOd/v5/2F1ybynlk875nzc+bQa1feXgCuDpX/AXBCALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALBGALCWNoBPfvlice2Pm4vH//61GGP++e/Z87935v7O4vXv3+lsDzGlDODyo+vl+h117j7dXRy++l5nu4gnXQAn75wt1+sks/Pbt51tI550Adz68165VicZ7RKV20Y86QLQwmw1b13/qLN9xJIugJbz4U+fdbaPWAhgwOhMU7l9xJIugLFOe24yn//6dWf7iCVdAA/+3ivX6WTz5e75zvYRCwEMmAt7lzrbRyzpAtDV2lajC27l9hELAQyYG09+7mwfsaQL4Lvfr5brdLLR7la5fcSSLgDtl7cargbHly4A3a3Zco7cON55DYgjXQAnbp8u1+ikc+reuc5rQBzpAtA7csvRMUf5GhBHugB0n37L0ZXn8jUgjnQByMNnj8p1OulwHBBXygBaXgvQcBwQV8oA9LRWy+GKcFwpA9A7csvR9QAelI8pZQDv3/y0XKOTz7s/ftx5HZi/lAHo3bjlo5EaRVe+DsxfygCk9YEwAcSUNoCWxwH6tHnj2ged14D5SxtAyyvCXz242Nk+YkgbgLR4Pli3RPPuH1fqAKZ+NkCL/80fjna2izhSBzDlcQCLP4fUAWiBTjEs/jxSByBjnw5l8eeSPgB9e9tYw+LPJ30Aej5gjKvCLP6c0gcg3zy8XK7nqmHx52URgL7Fue+w+HOzCEA3x/V5SozFn59FAFL7kAyL34NNADX3BukWCha/B5sApObWCH79xYNVADWfAvqxvfLfIx+rAKTmU4CfQMrPLoCaTwGdOeJh99zsApCaX5Lnd8Byswzg2K1T5TpfObqNgt8DzssyAKm5S5RfgsnLNgAdC9TcJMeuUE62AYh+5nTTYVcoJ+sAau8R0q4QZ4VysQ5Aag6INXwFSi72AUjNaVHNyTtnO38DMRHAi4fnaw6I9f/yZbg5EMALtV+homMHvhArPgLYp+Y+IY1umNMzx+XfQRwEsI8Wsx6EqRkdP3BmKC4CKGjfvuZ4QMNPJMVFAK9QezygubB3qfN3MH8EsELt8YCGCOIhgBX6HA9oFA7HBHEQwAF070+f3xjQ2aHWD9XrGeblBb27T3efX6zj3qX1CGCNPgfFGl0naPUL8rpTddXodeib8RRE6ygjIIAN6N21TwT6N7rXqPx7Yzpzf6fc7IGj3Todq+h5Z/2wn/vFPALY0JBvmZ7qWYLaxb9utOukB4VEN/3p75+4fbrZJ9k2EECFg3Y11o3edcc8OB578a8bHV9k/LQggEo1D9GUo3fWMW6daL34l5Px0VAC6GHIAtQ++JBvnRuy7TFGu0Tla4qMAHoackyg0ZmZ2l2KbS9+TbYHgghgAJ3h6XN2aDm6xrDpt8/NYfFrst33RAADaXemz8Wy/aN964MuWs1l8Wt0HFO+vsgIYAQ6TTg0An2SaKGXZ4rmtPg1BIBX0lVWvZMPHZ2LXz5uObfFryEArKR3bx0kjjFjxDTFEADW0qnCobtEcx0CwEZ0UKu7QrMNAWBj2iWq/XG+uQ8BoJpOlergNsMQAHrRp4Fuphty4WwOQwAYRKdLa7+KcU5DABiFdov6PHO87SEAjEa7RfoKlpqvaN/2EABGpxB0U1yETwQCwKTmHgIBoAmFMMcLaQSApnRFWY9hzuU4gQCwNTpzpIfrt3ktgQdisHXLg2Y9Vtn6pjt9GpWvJzICSEAP5Ogqc4sLbPoyrXL7kRFAQtpV0ju19tfHPKOkT5xyW9ERgAl9SigMPWWm4wjFsemxxKrHNTMgALxEj2NqN2cp89ciCgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHAGgHA2v+qm5aMjUMEGgAAAABJRU5ErkJggg==">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>전화</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; overscroll-behavior:none; }
   body {
-    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,sans-serif;
+    font-family:-apple-system,"SF Pro Text","SF Pro Display","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,sans-serif;
     background:#000; display:flex; justify-content:center; align-items:center;
-    overflow:hidden; overscroll-behavior:none;
+    overflow:hidden; overscroll-behavior:none; letter-spacing:-.32px;
   }
-  #phone { width:100%; max-width:430px; height:100vh; height:100dvh; max-height:930px;
-    background:#f5f5f5; position:relative; overflow:hidden; display:flex; flex-direction:column;
+  #phone { width:100%; max-width:430px; height:100vh; height:100dvh; max-height:930px; background:#fff;
+    position:relative; overflow:hidden; display:flex; flex-direction:column;
     box-shadow:0 0 40px rgba(0,0,0,.4); }
+  #guest { flex:1; display:flex; flex-direction:column; min-height:0; position:relative; overflow:hidden; }
 
-  /* ===== 공통 상단 ===== */
-  .app-head { flex-shrink:0; display:flex; align-items:center; height:64px; padding:0 8px 0 20px; }
-  .app-title { flex:1; font-size:24px; font-weight:700; color:#151515; letter-spacing:-.4px;
+  /* ===== 화면 ===== */
+  .screen { position:absolute; top:0;right:0;bottom:83px;left:0; display:none; flex-direction:column; background:#fff; }
+  .screen.on { display:flex; }
+  .scroll { flex:1; overflow-y:auto; min-height:0; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+
+  /* 상단 바 (iOS 큰 제목) */
+  .nav { flex-shrink:0; padding:6px 16px 0; background:#fff; }
+  .nav-row { height:44px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-btn { font-size:17px; color:#007AFF; background:none; border:none; font-family:inherit;
+    cursor:pointer; padding:0; letter-spacing:-.4px; }
+  .nav-btn:active { opacity:.4; }
+  .big-title { font-size:34px; font-weight:700; color:#000; letter-spacing:-1px; padding:0 0 8px;
     user-select:none; -webkit-user-select:none; }
-  .head-icons { display:flex; gap:0; }
-  .head-icons button { width:44px; height:44px; border:none; background:none; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; color:#242424; border-radius:50%; position:relative; }
-  .head-icons button:active { background:#e7e7e7; }
-  .head-icons button[hidden] { display:none; }
-  .head-icons svg { width:24px; height:24px; }
-  .head-icons .dot { position:absolute; top:8px; right:9px; width:6px; height:6px;
-    border-radius:50%; background:#ff7a00; }
 
-  /* ===== 탭 영역 ===== */
-  .panes { flex:1; display:flex; min-height:0; }
-  .pane { flex:1; display:none; flex-direction:column; min-height:0; }
-  .pane.on { display:flex; }
-  .scroll { flex:1; overflow-y:auto; min-height:0; -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain; padding:0 0 92px; }
+  /* 세그먼트 (전체 / 부재중) */
+  .seg { margin:2px 16px 10px; height:32px; background:rgba(118,118,128,.12); border-radius:9px;
+    display:flex; padding:2px; }
+  .seg div { flex:1; display:flex; align-items:center; justify-content:center; font-size:13px;
+    font-weight:600; color:#000; border-radius:7px; cursor:pointer; letter-spacing:-.1px; }
+  .seg div.on { background:#fff; box-shadow:0 3px 8px rgba(0,0,0,.12); }
+
+  /* 검색창 */
+  .searchbar { margin:0 16px 10px; height:36px; background:rgba(118,118,128,.12); border-radius:10px;
+    display:flex; align-items:center; gap:6px; padding:0 8px; color:#8E8E93; font-size:17px; }
+  .searchbar svg { width:17px; height:17px; }
+
+  /* ===== 목록 ===== */
+  .row { display:flex; align-items:center; gap:12px; padding:0 16px 0 20px; min-height:62px; cursor:pointer;
+    position:relative; }
+  .row:active { background:#d1d1d6; }
+  .row + .row::before, .row.sep::before { content:''; position:absolute; left:20px; right:0; top:0;
+    height:1px; background:#C6C6C8; transform:scaleY(.5); }
+  .r-ic { width:17px; flex-shrink:0; color:#8E8E93; display:flex; align-items:center; }
+  .r-ic svg { width:15px; height:15px; }
+  .r-body { flex:1; min-width:0; padding:9px 0; }
+  .r-name { font-size:17px; color:#000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    letter-spacing:-.4px; }
+  .r-name.miss { color:#FF3B30; }
+  .r-name .cnt { color:#8E8E93; }
+  .r-sub { font-size:15px; color:#8E8E93; margin-top:1px; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; letter-spacing:-.3px; }
+  .r-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .r-time { font-size:15px; color:#8E8E93; letter-spacing:-.3px; }
+  .r-info { width:22px; height:22px; color:#007AFF; }
+  .r-info svg { width:22px; height:22px; display:block; }
+
+  .sec-head { font-size:13px; font-weight:600; color:#000; background:#F2F2F7; padding:5px 20px;
+    position:sticky; top:0; z-index:2; }
+  .empty { text-align:center; color:#8E8E93; font-size:15px; line-height:1.7; padding:80px 30px; }
 
   /* ===== 키패드 ===== */
-  #padPane { justify-content:flex-end; padding-bottom:84px; }
-  .pad-display { flex:1; display:flex; flex-direction:column; align-items:center;
-    justify-content:flex-end; padding:0 20px 14px; min-height:60px; }
-  .pad-num { font-size:32px; font-weight:500; color:#141414; letter-spacing:.5px;
-    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; direction:ltr; min-height:40px; }
-  .pad-sub { font-size:13.5px; color:#8a8a8a; margin-top:6px; height:18px; }
-  .pad-grid { display:grid; grid-template-columns:repeat(3,1fr); flex-shrink:0; padding:0 22px; }
-  .key { height:74px; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    cursor:pointer; user-select:none; -webkit-user-select:none; border-radius:50%; }
-  .key:active { background:#e9e9e9; }
-  .key .kn { font-size:31px; font-weight:400; color:#151515; line-height:1.05; }
-  .key .kl { font-size:11.5px; color:#8e8e8e; letter-spacing:.6px; line-height:1.35; margin-top:2px; }
-  .key .kl b { font-weight:400; display:block; color:#8e8e8e; }
-  .key.sym .kn { font-size:29px; line-height:1; }
-  .key[data-k="*"] .kn { font-size:36px; transform:translateY(7px); }
-  .pad-call { flex-shrink:0; display:flex; align-items:center; justify-content:center;
-    padding:14px 22px 10px; position:relative; }
-  .call-btn { width:74px; height:74px; border-radius:50%; background:#707070; border:none; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; color:#fff; position:relative; }
-  .call-btn:active { background:#5d5d5d; }
+  #padScreen { justify-content:flex-end; }
+  .pad-wrap { padding:0 24px 10px; display:flex; flex-direction:column; align-items:center; }
+  .pad-num { font-size:36px; font-weight:400; color:#000; letter-spacing:.5px; min-height:46px;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pad-sub { font-size:14px; color:#007AFF; height:20px; margin-top:2px; }
+  .pad-grid { display:grid; grid-template-columns:repeat(3,76px); justify-content:center;
+    gap:12px 26px; margin-top:12px; }
+  .key { width:76px; height:76px; border-radius:50%; background:#D6D6D6; display:flex;
+    flex-direction:column; align-items:center; justify-content:center; cursor:pointer;
+    user-select:none; -webkit-user-select:none; }
+  .key:active { background:#bcbcbc; }
+  .key .kn { font-size:33px; font-weight:400; color:#000; line-height:1; letter-spacing:0; }
+  .key .kl { font-size:9.5px; font-weight:600; color:#000; letter-spacing:1.6px; margin-top:2px; }
+  .key.sym .kn { font-size:30px; }
+  .key[data-k="*"] .kn { font-size:38px; transform:translateY(8px); }
+  .pad-call-row { display:grid; grid-template-columns:repeat(3,76px); justify-content:center;
+    gap:12px 26px; align-items:center; margin-top:14px; }
+  .call-btn { grid-column:2; width:76px; height:76px; border-radius:50%; background:#34C759; border:none;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; color:#fff; }
+  .call-btn:active { background:#2ba84a; }
   .call-btn svg { width:34px; height:34px; }
-  .call-btn .hd { position:absolute; top:19px; right:13px; font-size:11px; font-weight:700; }
-  .pad-back { position:absolute; right:34px; top:50%; transform:translateY(-50%);
+  .pad-back { grid-column:3; width:76px; height:76px; border:none; background:none; cursor:pointer;
+    display:none; align-items:center; justify-content:center; color:#000; }
+  .pad-back.on { display:flex; }
+  .pad-back svg { width:30px; height:30px; }
+
+  /* ===== 상세 화면 ===== */
+  #detail { position:absolute; top:0;right:0;bottom:0;left:0; background:#F2F2F7; z-index:20; display:none;
+    flex-direction:column; }
+  #detail.on { display:flex; }
+  .d-nav { flex-shrink:0; height:50px; display:flex; align-items:center; padding:0 10px;
+    background:rgba(249,249,249,.94); border-bottom:1px solid rgba(0,0,0,.12); }
+  .d-back { display:flex; align-items:center; gap:3px; color:#007AFF; font-size:17px; background:none;
+    border:none; font-family:inherit; cursor:pointer; letter-spacing:-.4px; }
+  .d-back svg { width:12px; height:20px; }
+  .d-body { flex:1; overflow-y:auto; padding-bottom:30px; }
+  .d-head { text-align:center; padding:24px 20px 16px; }
+  .d-av { width:100px; height:100px; border-radius:50%; margin:0 auto 10px; background:#C7C7CC;
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:38px; font-weight:400; }
+  .d-name { font-size:26px; font-weight:600; color:#000; letter-spacing:-.6px; word-break:break-all; }
+  .d-name.miss { color:#FF3B30; }
+  .d-sub { font-size:15px; color:#8E8E93; margin-top:3px; }
+  .d-acts { display:flex; justify-content:center; gap:24px; padding:6px 0 18px; }
+  .d-act { display:flex; flex-direction:column; align-items:center; gap:5px; width:62px; }
+  .d-act .ic { width:50px; height:50px; border-radius:50%; background:#007AFF; color:#fff;
+    display:flex; align-items:center; justify-content:center; }
+  .d-act .ic svg { width:22px; height:22px; }
+  .d-act span { font-size:11px; color:#007AFF; }
+  .card { background:#fff; border-radius:11px; margin:0 16px 18px; overflow:hidden; }
+  .c-row { padding:10px 16px; position:relative; }
+  .c-row + .c-row::before { content:''; position:absolute; left:16px; right:0; top:0; height:1px;
+    background:#C6C6C8; transform:scaleY(.5); }
+  .c-label { font-size:13px; color:#000; }
+  .c-value { font-size:17px; color:#007AFF; margin-top:1px; letter-spacing:-.4px; }
+  .c-line { display:flex; align-items:center; gap:10px; padding:11px 16px; position:relative; }
+  .c-line + .c-line::before { content:''; position:absolute; left:16px; right:0; top:0; height:1px;
+    background:#C6C6C8; transform:scaleY(.5); }
+  .c-line .ic { width:17px; color:#8E8E93; display:flex; }
+  .c-line .ic svg { width:15px; height:15px; }
+  .c-line .t1 { flex:1; min-width:0; font-size:16px; color:#000; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .c-line .t2 { font-size:14px; color:#8E8E93; white-space:nowrap; flex-shrink:0; }
+  .card-title { font-size:13px; color:#6D6D72; margin:0 16px 6px 32px; }
+
+  /* ===== 탭바 ===== */
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:calc(83px);height:calc(83px + env(safe-area-inset-bottom,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px); background:rgba(249,249,249,.96);
+    border-top:1px solid rgba(0,0,0,.12); display:flex; z-index:10; }
+  .tab { flex:1; border:none; background:none; cursor:pointer; display:flex; flex-direction:column;
+    align-items:center; justify-content:flex-start; gap:3px; padding-top:9px; color:#8E8E93; font-family:inherit; }
+  .tab svg { width:26px; height:26px; }
+  .tab span { font-size:10px; letter-spacing:-.1px; }
+  .tab.on { color:#007AFF; }
+
+  /* ============================================================
+     테마(스킨) — 손님 화면만 바뀐다. 관리자 화면은 그대로.
+     #phone 에 skin-ios | skin-sam 이 붙는다.
+     ============================================================ */
+  #uiIos, #uiSam { position:absolute; top:0; right:0; bottom:0; left:0;
+    display:none; flex-direction:column; }
+  #phone.skin-ios #uiIos { display:flex; }
+  #phone.skin-sam #uiSam { display:flex; }
+  #phone.skin-sam { background:#f5f5f5; }
+
+  /* ===== 삼성 모양 ===== */
+  #uiSam { background:#f5f5f5; letter-spacing:normal;
+    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,sans-serif; }
+  .s-head { flex-shrink:0; display:flex; align-items:center; height:64px; padding:0 8px 0 20px; }
+  .s-title { flex:1; font-size:24px; font-weight:700; color:#151515; letter-spacing:-.4px;
+    user-select:none; -webkit-user-select:none; }
+  .s-icons { display:flex; }
+  .s-icons button { width:44px; height:44px; border:none; background:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; color:#242424; border-radius:50%; position:relative; }
+  .s-icons button:active { background:#e7e7e7; }
+  .s-icons button[hidden] { display:none; }
+  .s-icons svg { width:24px; height:24px; }
+  .s-dot { position:absolute; top:8px; right:9px; width:6px; height:6px;
+    border-radius:50%; background:#ff7a00; }
+
+  .s-panes { flex:1; display:flex; min-height:0; min-width:0; overflow:hidden; }
+  .s-pane { flex:1 1 0; display:none; flex-direction:column; min-height:0; min-width:0; }
+  .s-pane.on { display:flex; }
+  .s-scroll { flex:1; overflow-y:auto; overflow-x:hidden; min-height:0; min-width:0; -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain; padding:0 0 92px; }
+
+  /* 삼성 키패드 */
+  #sPadPane { justify-content:flex-end; padding-bottom:84px; }
+  .s-pad-display { flex:1; display:flex; flex-direction:column; align-items:center;
+    justify-content:flex-end; padding:0 20px 14px; min-height:60px; }
+  .s-pad-num { font-size:32px; font-weight:500; color:#141414; letter-spacing:.5px;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:40px; }
+  .s-pad-sub { font-size:13.5px; color:#8a8a8a; margin-top:6px; height:18px; }
+  .s-pad-grid { display:grid; grid-template-columns:repeat(3,1fr); flex-shrink:0; padding:0 22px; }
+  .s-key { height:74px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer; user-select:none; -webkit-user-select:none; border-radius:50%; }
+  .s-key:active { background:#e9e9e9; }
+  .s-kn { font-size:31px; font-weight:400; color:#151515; line-height:1.05; }
+  .s-kl { font-size:11.5px; color:#8e8e8e; letter-spacing:.6px; line-height:1.35; margin-top:2px; }
+  .s-kl b { font-weight:400; display:block; color:#8e8e8e; }
+  .s-key.sym .s-kn { font-size:29px; line-height:1; }
+  .s-key[data-k="*"] .s-kn { font-size:36px; transform:translateY(7px); }
+  .s-pad-call { flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    padding:14px 22px 10px; position:relative; }
+  .s-call-btn { width:74px; height:74px; border-radius:50%; background:#707070; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; color:#fff; position:relative; }
+  .s-call-btn:active { background:#5d5d5d; }
+  .s-call-btn svg { width:34px; height:34px; }
+  .s-hd { position:absolute; top:19px; right:13px; font-size:11px; font-weight:700; }
+  .s-pad-back { position:absolute; right:34px; top:50%; transform:translateY(-50%);
     width:56px; height:56px; border:none; background:none; cursor:pointer; color:#3a3a3a;
     display:none; align-items:center; justify-content:center; border-radius:50%; }
-  .pad-back.on { display:flex; }
-  .pad-back:active { background:#e9e9e9; }
-  .pad-back svg { width:28px; height:28px; }
+  .s-pad-back.on { display:flex; }
+  .s-pad-back:active { background:#e9e9e9; }
+  .s-pad-back svg { width:28px; height:28px; }
 
-  /* ===== 최근기록 ===== */
-  .grp-label { font-size:13px; color:#8a8a8a; padding:16px 26px 8px; font-weight:500; }
-  .card { background:#fff; border-radius:26px; margin:0 12px; overflow:hidden; }
-  .rec-row { display:flex; align-items:center; gap:14px; padding:15px 18px; cursor:default; }
-  .rec-row:active { background:#f4f4f4; }
-  .rec-ic { width:28px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#1a1a1a; }
-  .rec-ic svg { width:24px; height:24px; }
-  .rec-ic.miss { color:#e0402e; }
-  .rec-body { flex:1; min-width:0; }
-  .rec-name { font-size:17px; color:#151515; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .rec-name.miss { color:#e0402e; }
-  .rec-name .cnt { color:#8a8a8a; font-size:16px; }
-  .rec-right { flex-shrink:0; text-align:right; }
-  .rec-time { font-size:13px; color:#7b7b7b; }
-  .rec-hd { font-size:11px; font-weight:700; color:#7b7b7b; margin-top:2px; }
-  .rec-div { height:1px; background:#efefef; margin:0 18px; }
-  .rec-row { cursor:pointer; }
-  .rec-open { padding:0 18px 14px 58px; }
-  .rec-open .rec-kind { font-size:13px; color:#8a8a8a; padding:0 0 8px; }
+  /* 삼성 최근기록 */
+  .s-grp { font-size:13px; color:#8a8a8a; padding:16px 26px 8px; font-weight:500; }
+  .s-card { background:#fff; border-radius:26px; margin:0 12px; overflow:hidden; }
+  .s-row { display:flex; align-items:center; gap:14px; padding:15px 18px; cursor:pointer; }
+  .s-row:active { background:#f4f4f4; }
+  .s-ic { width:28px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#1a1a1a; }
+  .s-ic svg { width:24px; height:24px; }
+  .s-body { flex:1; min-width:0; }
+  .s-name { font-size:17px; color:#151515; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .s-name.miss { color:#e0402e; }
+  .s-name .cnt { color:#8a8a8a; font-size:16px; }
+  .s-right { flex-shrink:0; text-align:right; }
+  .s-time { font-size:13px; color:#7b7b7b; }
+  .s-hdtag { font-size:11px; font-weight:700; color:#7b7b7b; margin-top:2px; }
+  .s-div { height:1px; background:#efefef; margin:0 18px; }
+  .s-open { padding:0 18px 14px 58px; }
+  .s-kind { font-size:13px; color:#8a8a8a; padding:0 0 8px; }
 
-  /* ===== 연락처 ===== */
-  .ct-idx { font-size:13px; color:#8a8a8a; padding:16px 26px 6px; font-weight:500; }
-  .ct-row { display:flex; align-items:center; gap:14px; padding:12px 18px; cursor:pointer; }
-  .ct-row:active { background:#f4f4f4; }
-  .ct-av { width:44px; height:44px; border-radius:50%; flex-shrink:0; display:flex;
+  /* 삼성 연락처 */
+  .s-cidx { font-size:13px; color:#8a8a8a; padding:16px 26px 6px; font-weight:500; }
+  .s-crow { display:flex; align-items:center; gap:14px; padding:12px 18px; cursor:pointer; }
+  .s-crow:active { background:#f4f4f4; }
+  .s-cav { width:44px; height:44px; border-radius:50%; flex-shrink:0; display:flex;
     align-items:center; justify-content:center; color:#fff; }
-  .ct-av svg { width:26px; height:26px; }
-  .ct-name { flex:1; font-size:17px; color:#151515; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .ct-caret { width:22px; height:22px; color:#9a9a9a; flex-shrink:0; transition:transform .18s; }
-  .ct-row.open .ct-caret { transform:rotate(180deg); }
-  .ct-open { padding:0 18px 14px 76px; }
-  .ct-num { font-size:14.5px; font-weight:600; color:#2b2b2b; padding:2px 0 10px; }
-  .ct-num span { color:#8a8a8a; font-weight:500; margin-right:8px; }
-  .ct-acts { display:flex; gap:22px; padding:2px 0 4px; }
-  .ct-acts .act { width:44px; height:44px; border-radius:50%; background:#efefef; color:#333;
+  .s-cav svg { width:26px; height:26px; }
+  .s-cname { flex:1; font-size:17px; color:#151515; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .s-caret { width:22px; height:22px; color:#9a9a9a; flex-shrink:0; transition:transform .18s; }
+  .s-crow.open .s-caret { transform:rotate(180deg); }
+  .s-copen { padding:0 18px 14px 76px; }
+  .s-cnum { font-size:14.5px; font-weight:600; color:#2b2b2b; padding:2px 0 10px; }
+  .s-cnum span { color:#8a8a8a; font-weight:500; margin-right:8px; }
+  .s-cacts { display:flex; gap:22px; padding:2px 0 4px; }
+  .s-cacts .act { width:44px; height:44px; border-radius:50%; background:#efefef; color:#333;
     display:flex; align-items:center; justify-content:center; position:relative; }
-  .ct-acts .act svg { width:22px; height:22px; }
-  .ct-acts .act .hd { position:absolute; top:11px; right:7px; font-size:8px; font-weight:700; }
-  .ct-my { font-size:13px; color:#8a8a8a; padding:10px 26px 6px; font-weight:500; }
+  .s-cacts .act svg { width:22px; height:22px; }
+  .s-cacts .act .s-hd { top:11px; right:7px; font-size:8px; }
+  .s-empty { text-align:center; color:#9a9a9a; font-size:14px; line-height:1.9; padding:60px 34px; }
 
-  .empty { text-align:center; color:#9a9a9a; font-size:14px; line-height:1.9; padding:60px 34px; }
-
-  /* ===== 하단 탭바 ===== */
-  .navbar { position:absolute; left:0; right:0; bottom:calc(10px);bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  /* 삼성 하단 탭바 */
+  .s-navbar { position:absolute; left:0; right:0; bottom:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
     display:flex; justify-content:center; pointer-events:none; z-index:10; }
-  .nav-pill { display:flex; background:#fff; border-radius:34px; padding:6px; gap:2px;
+  .s-pill { display:flex; background:#fff; border-radius:34px; padding:6px; gap:2px;
     box-shadow:0 2px 12px rgba(0,0,0,.09); pointer-events:auto; }
-  .nav-item { width:106px; height:56px; border:none; background:none; border-radius:28px; cursor:pointer;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#8e8e8e; }
-  .nav-item svg { width:23px; height:23px; }
-  .nav-item span { font-size:11.5px; }
-  .nav-item.on { background:#e9e9e9; color:#141414; font-weight:600; }
+  .s-nav { width:106px; height:56px; border:none; background:none; border-radius:28px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    color:#8e8e8e; font-family:inherit; }
+  .s-nav svg { width:23px; height:23px; }
+  .s-nav span { font-size:11.5px; }
+  .s-nav.on { background:#e9e9e9; color:#141414; font-weight:600; }
 
   /* ===== 관리자 패널 ===== */
   #adminOverlay { display:none; position:absolute; top:0;right:0;bottom:0;left:0; background:#f4f5f7; z-index:50; flex-direction:column; }
   #adminOverlay.active { display:flex; }
-  .admin-header { background:#22303c; color:#fff; padding:14px 16px; display:flex;
+  .admin-header { background:#1c1c1e; color:#fff; padding:14px 16px; display:flex;
     align-items:center; justify-content:space-between; flex-shrink:0; gap:8px; }
   .admin-header h2 { font-size:17px; font-weight:700; }
   .admin-header .row-actions { display:flex; gap:8px; }
-  .admin-header button { background:rgba(255,255,255,.16); color:#fff; border:none;
+  .admin-header button { background:rgba(255,255,255,.18); color:#fff; border:none;
     padding:8px 13px; border-radius:8px; font-size:13px; cursor:pointer; font-family:inherit; }
   .admin-body { flex:1; overflow-y:auto; padding:16px; }
   .admin-section { background:#fff; border-radius:12px; padding:16px; margin-bottom:14px; }
@@ -143,28 +279,30 @@
   .admin-section h3 .rsub { font-size:12px; color:#8a97a5; font-weight:600; word-break:break-all; }
   .field { margin-bottom:12px; }
   .field label { display:block; font-size:12px; color:#6a7580; margin-bottom:5px; font-weight:600; }
-  .field input, .field textarea, .field select { width:100%; border:1px solid #d7dde3; border-radius:9px;
+  .field input { width:100%; border:1px solid #d7dde3; border-radius:9px;
     padding:10px 12px; font-size:14px; font-family:inherit; color:#22303c; background:#fff; }
   .hint { font-size:12px; color:#8a97a5; line-height:1.6; margin-top:8px; }
+  .kv { font-size:12.5px; color:#6a7580; line-height:1.8; word-break:break-all; }
+  .kv b { color:#22303c; }
   .btn { border:none; border-radius:9px; padding:10px 14px; font-size:13.5px; font-weight:600;
     cursor:pointer; font-family:inherit; }
   .btn-sm { padding:7px 11px; font-size:12.5px; }
   .btn-block { display:block; width:100%; margin-top:8px; }
-  .btn-primary { background:#0a7cff; color:#fff; }
+  .btn-primary { background:#007AFF; color:#fff; }
   .btn-ghost { background:#eef1f4; color:#33414d; }
   .btn-danger { background:#ffe6e3; color:#e0402e; }
   .btn-yellow { background:#ffe08a; color:#6b4e00; }
   .row-actions { display:flex; gap:7px; flex-wrap:wrap; }
   .admin-list-item { border:1px solid #e3e7ec; border-radius:10px; padding:11px 12px;
     margin-bottom:10px; background:#fff; }
-  .admin-list-item.on { border-color:#22303c; background:#f7f9fb; }
+  .admin-list-item.on { border-color:#007AFF; background:#f5f9ff; }
   .admin-list-item .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .admin-list-item .rname { font-weight:700; font-size:14.5px; color:#2a3a4a; }
   .admin-list-item .rsub { font-size:12px; color:#8a97a5; margin-top:3px; word-break:break-all; }
   .crumb { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
   .crumb-txt { font-size:13px; font-weight:700; color:#33414d; word-break:break-all; }
   .crumb-txt .sep { color:#a8b4c0; font-weight:400; margin:0 2px; }
-  .use-tag { background:#0a7cff; color:#fff; font-size:10.5px; font-weight:700;
+  .use-tag { background:#007AFF; color:#fff; font-size:10.5px; font-weight:700;
     padding:2px 7px; border-radius:6px; white-space:nowrap; }
   .edit-row { border:1px solid #e3e7ec; border-radius:11px; padding:11px; margin-bottom:11px; background:#fbfcfd; }
   .er { display:flex; gap:7px; margin-bottom:8px; flex-wrap:wrap; }
@@ -181,23 +319,40 @@
   .er-foot { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .er-foot .spacer { flex:1; }
   .mini-label { font-size:11.5px; color:#8a97a5; font-weight:600; margin:2px 0 5px; }
-
-  /* 관리자 2단 : 왼쪽 = 용의자·최근기록·연락처 고르기 / 오른쪽 = 고른 것 편집 */
-  #adminBody:not(.sec-open) #aRight { display:none; }
-  #adminBody.sec-open #aLeft { display:none; }
   .sec-item { border:1px solid #e3e7ec; border-radius:10px; padding:12px; margin-bottom:9px;
     background:#fff; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; }
-  .sec-item.on { border-color:#22303c; background:#f7f9fb; }
+  .sec-item.on { border-color:#007AFF; background:#f5f9ff; }
   .sec-item .sname { font-weight:700; font-size:14.5px; color:#2a3a4a; }
   .sec-item .ssub { font-size:12px; color:#8a97a5; margin-top:3px; }
   .sec-item .arrow { color:#a8b4c0; font-size:18px; }
   .pane-empty { color:#98a5b2; font-size:13px; text-align:center; padding:50px 16px; line-height:1.8; }
+  #adminBody:not(.sec-open) #aRight { display:none; }
+  #adminBody.sec-open #aLeft { display:none; }
 
-  /* PC(넓은 화면) : 손님 화면은 폰 모양 그대로, 관리자만 2단으로 펼친다 */
+  /* 지점 고르기 */
+  #pickBranch { position:absolute; top:0;right:0;bottom:0;left:0; z-index:70; background:#007AFF; display:none;
+    align-items:center; justify-content:center; padding:22px; }
+  #pickBranch.show { display:flex; }
+  .bp-card { width:100%; max-width:360px; max-height:100%; overflow:auto; background:#fff;
+    border-radius:18px; padding:20px 16px; box-shadow:0 12px 40px rgba(0,0,0,.25); }
+  .bp-logo { width:56px; height:56px; margin:0 auto 12px; border-radius:18px; background:#34C759;
+    display:flex; align-items:center; justify-content:center; }
+  .bp-logo svg { width:30px; height:30px; }
+  .bp-title { font-size:17px; font-weight:800; text-align:center; color:#141414; }
+  .bp-sub { font-size:12px; color:#8a97a5; text-align:center; margin:6px 0 16px; line-height:1.55; }
+  .bp-row { display:flex; align-items:center; gap:10px; padding:13px 12px; border-radius:12px;
+    cursor:pointer; border:1px solid #e3e7ec; margin-bottom:8px; }
+  .bp-row:hover { background:#f2f7ff; border-color:#007AFF; }
+  .bp-name { font-size:15.5px; font-weight:700; flex:1; min-width:0; color:#141414; }
+  .bp-cnt { font-size:12px; color:#8a97a5; font-weight:500; }
+  .bp-go { font-size:12px; color:#007AFF; font-weight:700; white-space:nowrap; }
+  .bp-foot { font-size:11px; color:#a8b4c0; text-align:center; margin-top:12px; line-height:1.5; }
+
+  /* PC(넓은 화면) : 관리자만 2단 */
   @media (min-width:1000px) and (pointer:fine){
     #phone { max-width:none; max-height:none; width:100vw; height:100vh; box-shadow:none; background:#e9edf0; }
     body { background:#e9edf0; }
-    #guest { max-width:430px; margin:0 auto; width:100%; background:#f5f5f5;
+    #guest { max-width:430px; margin:0 auto; width:100%; background:#fff;
       box-shadow:0 0 30px rgba(0,0,0,.12); }
     .admin-body { display:flex; gap:14px; align-items:stretch; overflow:hidden;
       padding:14px; max-width:1180px; margin:0 auto; width:100%; }
@@ -208,30 +363,10 @@
     #adminBody.sec-open #aLeft { display:block; }
     .sec-back { display:none; }
   }
-  #guest { flex:1; display:flex; flex-direction:column; min-height:0; position:relative; overflow:hidden; }
 
-  /* 이 폰을 쓸 지점 고르기 — 고르기 전에는 내용이 전혀 보이지 않는다 */
-  #pickBranch { position:absolute; top:0; right:0; bottom:0; left:0; z-index:70; background:#16b364;
-    display:none; align-items:center; justify-content:center; padding:22px; }
-  #pickBranch.show { display:flex; }
-  .bp-card { width:100%; max-width:360px; max-height:100%; overflow:auto; background:#fff;
-    border-radius:18px; padding:20px 16px; box-shadow:0 12px 40px rgba(0,0,0,.25); }
-  .bp-logo { width:56px; height:56px; margin:0 auto 12px; border-radius:18px; background:#16b364;
-    display:flex; align-items:center; justify-content:center; }
-  .bp-logo svg { width:30px; height:30px; }
-  .bp-title { font-size:17px; font-weight:800; text-align:center; color:#141414; }
-  .bp-sub { font-size:12px; color:#8a97a5; text-align:center; margin:6px 0 16px; line-height:1.55; }
-  .bp-row { display:flex; align-items:center; gap:10px; padding:13px 12px; border-radius:12px;
-    cursor:pointer; border:1px solid #e3e7ec; margin-bottom:8px; }
-  .bp-row:hover { background:#f1fbf5; border-color:#16b364; }
-  .bp-name { font-size:15.5px; font-weight:700; flex:1; min-width:0; color:#141414; }
-  .bp-cnt { font-size:12px; color:#8a97a5; font-weight:500; }
-  .bp-go { font-size:12px; color:#0a7cff; font-weight:700; white-space:nowrap; }
-  .bp-foot { font-size:11px; color:#a8b4c0; text-align:center; margin-top:12px; line-height:1.5; }
-
-  /* ===== 모드 표시 / 토스트 / 확인창 ===== */
+  /* 모드 표시 / 토스트 / 확인창 */
   .mode-pill { position:absolute; top:6px; left:50%; transform:translateX(-50%); z-index:60;
-    background:#22303c; color:#fff; font-size:11px; padding:4px 12px; border-radius:12px; display:none; }
+    background:#1c1c1e; color:#fff; font-size:11px; padding:4px 12px; border-radius:12px; display:none; }
   .mode-pill.show { display:block; }
   .toast { position:absolute; bottom:110px; left:50%; transform:translateX(-50%); z-index:220;
     background:rgba(20,20,20,.9); color:#fff; font-size:13px; padding:10px 18px; border-radius:22px;
@@ -250,10 +385,16 @@
      삼성 인터넷 5.0(2016년 갤럭시) 이상, 크롬 49 이상에서도 앱이 열리도록
      없는 기능을 대신 채워 넣는다. 최신 기기에서는 아무 일도 하지 않는다. -->
 <style id="oldBrowserCss">
-/* 숫자판 배치 — 크롬 57 미만에는 grid가 없어서 flex로 대신한다 */
+/* 숫자판 배치 — 크롬 57 미만에는 grid 가 없어서 flex 로 대신한다.
+   원래 칸 사이 간격(gap:12px 26px)을 바깥여백 절반씩으로 나눠 똑같이 맞춘다. */
 @supports not (display:grid){
-  .pad-grid{ display:flex; flex-wrap:wrap; }
-  .pad-grid>*{ width:33.333%; box-sizing:border-box; }
+  .pad-grid { display:flex; flex-wrap:wrap; justify-content:center; }
+  .pad-grid > * { margin:6px 13px; }
+  .pad-call-row { display:flex; flex-wrap:wrap; justify-content:center; }
+  .pad-call-row > * { margin:6px 13px; }
+  /* 삼성 모양 숫자판 — 한 줄에 3칸씩 */
+  .s-pad-grid { display:flex; flex-wrap:wrap; }
+  .s-pad-grid > * { width:33.33%; }
 }
 </style>
 <script>
@@ -451,131 +592,189 @@
 </script>
 <!-- =================== 구형 브라우저 호환 블록 끝 =================== -->
 
-<style id="oldBrowserGap">.head-icons>*+*{margin-left:0px}
-.rec-row>*+*{margin-left:14px}
-.ct-row>*+*{margin-left:14px}
-.ct-acts>*+*{margin-left:22px}
-.nav-pill>*+*{margin-left:2px}
-.nav-item>*+*{margin-top:3px}
-.admin-header>*+*{margin-left:8px}
-.admin-header .row-actions>*{margin-right:8px}
-.admin-header .row-actions>*{margin-bottom:8px}
-.admin-section h3>*+*{margin-left:8px}
-.row-actions>*{margin-right:7px}
-.row-actions>*{margin-bottom:7px}
-.admin-list-item .top>*+*{margin-left:8px}
-.crumb>*{margin-right:8px}
-.crumb>*{margin-bottom:8px}
-.er>*{margin-right:7px}
-.er>*{margin-bottom:7px}
-.er label.ck>*+*{margin-left:5px}
-.er-foot>*{margin-right:6px}
-.er-foot>*{margin-bottom:6px}
-.sec-item>*+*{margin-left:8px}
-.admin-body>*+*{margin-left:14px}
-.bp-row>*+*{margin-left:10px}
-.confirm-actions>*+*{margin-left:8px}</style><style id="oldBrowserGap">.head-icons>*+*{margin-left:0px}
-.rec-row>*+*{margin-left:14px}
-.ct-row>*+*{margin-left:14px}
-.ct-acts>*+*{margin-left:22px}
-.nav-pill>*+*{margin-left:2px}
-.nav-item>*+*{margin-top:3px}
-.admin-header>*+*{margin-left:8px}
-.admin-header .row-actions>*{margin-right:8px}
-.admin-header .row-actions>*{margin-bottom:8px}
-.admin-section h3>*+*{margin-left:8px}
-.row-actions>*{margin-right:7px}
-.row-actions>*{margin-bottom:7px}
-.admin-list-item .top>*+*{margin-left:8px}
-.crumb>*{margin-right:8px}
-.crumb>*{margin-bottom:8px}
-.er>*{margin-right:7px}
-.er>*{margin-bottom:7px}
-.er label.ck>*+*{margin-left:5px}
-.er-foot>*{margin-right:6px}
-.er-foot>*{margin-bottom:6px}
-.sec-item>*+*{margin-left:8px}
-.admin-body>*+*{margin-left:14px}
-.bp-row>*+*{margin-left:10px}
-.confirm-actions>*+*{margin-left:8px}</style></head>
+</head>
 <body>
 <div id="phone">
   <div class="mode-pill" id="modePill">관리자 모드</div>
 
-  <!-- ============ 손님 화면(전화 앱) ============ -->
+  <!-- ============ 손님 화면 ============ -->
   <div id="guest">
-    <div class="app-head">
-      <div class="app-title" id="appTitle">전화</div>
-      <div class="head-icons">
-        <button id="icSort" title="정렬" hidden="">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h7"></path></svg>
-        </button>
-        <button id="icPlus" title="연락처 추가" hidden="">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
-        </button>
-        <button id="icSearch" title="검색">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3" stroke-linecap="round"></path></svg>
-        </button>
-        <button id="icDots" title="더보기">
-          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="12" cy="19" r="1.9"></circle></svg>
-          <span class="dot"></span>
-        </button>
+
+  <!-- ─────────── 아이폰 모양 ─────────── -->
+  <div id="uiIos">
+
+    <!-- 즐겨찾기 -->
+    <div class="screen" id="favScreen">
+      <div class="nav">
+        <div class="nav-row"><button class="nav-btn">편집</button><button class="nav-btn">＋</button></div>
+        <div class="big-title">즐겨찾기</div>
       </div>
+      <div class="scroll"><div class="empty">즐겨찾는 연락처 없음</div></div>
     </div>
 
-    <div class="panes">
-    <!-- 키패드 -->
-    <div class="pane" id="padPane">
-      <div class="pad-display">
-        <div class="pad-num" id="padNum"></div>
-        <div class="pad-sub" id="padSub"></div>
+    <!-- 최근 통화 -->
+    <div class="screen" id="recentScreen">
+      <div class="nav">
+        <div class="nav-row"><button class="nav-btn" id="navEdit">편집</button><span></span></div>
+        <div class="big-title" id="titleRecent">최근 통화</div>
       </div>
-      <div class="pad-grid" id="padGrid"></div>
-      <div class="pad-call">
-        <button class="call-btn" id="btnCall" title="통화">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"></path></svg>
-          <span class="hd">HD</span>
-        </button>
-        <button class="pad-back" id="btnPadBack" title="지우기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 5H9.6L3 12l6.6 7H21a1 1 0 001-1V6a1 1 0 00-1-1z"></path><path d="M13 10l5 4M18 10l-5 4"></path></svg>
-        </button>
+      <div class="seg" id="segRecent">
+        <div class="on" data-f="all">전체</div><div data-f="miss">부재중</div>
       </div>
-    </div>
-
-    <!-- 최근기록 -->
-    <div class="pane" id="recentPane">
       <div class="scroll" id="recentList"></div>
     </div>
 
     <!-- 연락처 -->
-    <div class="pane" id="contactPane">
+    <div class="screen" id="contactScreen">
+      <div class="nav">
+        <div class="nav-row"><button class="nav-btn">그룹</button><button class="nav-btn">＋</button></div>
+        <div class="big-title">연락처</div>
+      </div>
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        <span>검색</span>
+      </div>
       <div class="scroll" id="contactList"></div>
     </div>
+
+    <!-- 키패드 -->
+    <div class="screen" id="padScreen">
+      <div class="pad-wrap">
+        <div class="pad-num" id="padNum"></div>
+        <div class="pad-sub" id="padSub"></div>
+        <div class="pad-grid" id="padGrid"></div>
+        <div class="pad-call-row">
+          <button class="call-btn" id="btnCall" title="통화">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+          </button>
+          <button class="pad-back" id="btnPadBack" title="지우기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 5H9.6L3 12l6.6 7H21a1 1 0 001-1V6a1 1 0 00-1-1z"/><path d="M13 10l5 4M18 10l-5 4"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="navbar">
-      <div class="nav-pill">
-        <button class="nav-item" data-tab="pad">
-          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="1.7"></circle><circle cx="12" cy="6" r="1.7"></circle><circle cx="18" cy="6" r="1.7"></circle><circle cx="6" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="18" cy="12" r="1.7"></circle><circle cx="6" cy="18" r="1.7"></circle><circle cx="12" cy="18" r="1.7"></circle><circle cx="18" cy="18" r="1.7"></circle></svg>
+    <!-- 음성 메일 -->
+    <div class="screen" id="vmScreen">
+      <div class="nav">
+        <div class="nav-row"><button class="nav-btn">인사말</button><button class="nav-btn">편집</button></div>
+        <div class="big-title">음성 메일</div>
+      </div>
+      <div class="scroll"><div class="empty">음성 메일 없음</div></div>
+    </div>
+
+    <!-- 상세 화면 -->
+    <div id="detail">
+      <div class="d-nav">
+        <button class="d-back" id="detailBack">
+          <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2.5 10 10 18"/></svg>
+          <span id="detailBackTxt">최근 통화</span>
+        </button>
+      </div>
+      <div class="d-body" id="detailBody"></div>
+    </div>
+
+    <div class="tabbar">
+      <button class="tab" data-t="fav">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9L12 2.8z"/></svg>
+        <span>즐겨찾기</span>
+      </button>
+      <button class="tab" data-t="recent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6V12l3.6 2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>최근 통화</span>
+      </button>
+      <button class="tab" data-t="contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4.4" y="2.6" width="15.2" height="18.8" rx="2.6"/><circle cx="12" cy="10" r="2.7"/><path d="M8 17.4c.6-1.9 2.1-2.9 4-2.9s3.4 1 4 2.9" stroke-linecap="round"/><path d="M2.6 7h2.2M2.6 12h2.2M2.6 17h2.2" stroke-linecap="round"/></svg>
+        <span>연락처</span>
+      </button>
+      <button class="tab" data-t="pad">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="5.5" r="1.9"/><circle cx="12" cy="5.5" r="1.9"/><circle cx="18.5" cy="5.5" r="1.9"/><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/><circle cx="5.5" cy="18.5" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/><circle cx="18.5" cy="18.5" r="1.9"/></svg>
+        <span>키패드</span>
+      </button>
+      <button class="tab" data-t="vm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6.2" cy="13" r="3.8"/><circle cx="17.8" cy="13" r="3.8"/><path d="M6.2 16.8h11.6" stroke-linecap="round"/></svg>
+        <span>음성 메일</span>
+      </button>
+    </div>
+  </div>
+  <!-- ─────────── 아이폰 모양 끝 ─────────── -->
+
+  <!-- ─────────── 삼성 모양 ─────────── -->
+  <div id="uiSam">
+    <div class="s-head">
+      <div class="s-title" id="sAppTitle">전화</div>
+      <div class="s-icons">
+        <button id="sIcSort" title="정렬" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h7"/></svg>
+        </button>
+        <button id="sIcPlus" title="연락처 추가" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button id="sIcSearch" title="검색">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        </button>
+        <button id="sIcDots" title="더보기">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
+          <span class="s-dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="s-panes">
+      <!-- 키패드 -->
+      <div class="s-pane" id="sPadPane">
+        <div class="s-pad-display">
+          <div class="s-pad-num" id="sPadNum"></div>
+          <div class="s-pad-sub" id="sPadSub"></div>
+        </div>
+        <div class="s-pad-grid" id="sPadGrid"></div>
+        <div class="s-pad-call">
+          <button class="s-call-btn" id="sBtnCall" title="통화">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+            <span class="s-hd">HD</span>
+          </button>
+          <button class="s-pad-back" id="sBtnPadBack" title="지우기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 5H9.6L3 12l6.6 7H21a1 1 0 001-1V6a1 1 0 00-1-1z"/><path d="M13 10l5 4M18 10l-5 4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 최근기록 -->
+      <div class="s-pane" id="sRecentPane">
+        <div class="s-scroll" id="sRecentList"></div>
+      </div>
+
+      <!-- 연락처 -->
+      <div class="s-pane" id="sContactPane">
+        <div class="s-scroll" id="sContactList"></div>
+      </div>
+    </div>
+
+    <div class="s-navbar">
+      <div class="s-pill">
+        <button class="s-nav" data-tab="pad">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="18" cy="6" r="1.7"/><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/><circle cx="6" cy="18" r="1.7"/><circle cx="12" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg>
           <span>키패드</span>
         </button>
-        <button class="nav-item" data-tab="recent">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 11.4c1.2 2.3 3.1 4.2 5.4 5.4l1.8-1.8c.3-.3.6-.3.9-.2.9.3 1.9.5 2.9.5.5 0 .8.4.8.8v2.6c0 .5-.4.8-.8.8-7.6 0-13.8-6.2-13.8-13.8 0-.5.4-.8.8-.8h2.6c.5 0 .8.4.8.8 0 1 .2 2 .5 2.9.1.3 0 .7-.2.9l-1.7 1.9z"></path><path d="M14 9l6-6M20 8V3h-5"></path></svg>
+        <button class="s-nav" data-tab="recent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 11.4c1.2 2.3 3.1 4.2 5.4 5.4l1.8-1.8c.3-.3.6-.3.9-.2.9.3 1.9.5 2.9.5.5 0 .8.4.8.8v2.6c0 .5-.4.8-.8.8-7.6 0-13.8-6.2-13.8-13.8 0-.5.4-.8.8-.8h2.6c.5 0 .8.4.8.8 0 1 .2 2 .5 2.9.1.3 0 .7-.2.9l-1.7 1.9z"/><path d="M14 9l6-6M20 8V3h-5"/></svg>
           <span>최근기록</span>
         </button>
-        <button class="nav-item" data-tab="contact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6" stroke-linecap="round"></path></svg>
+        <button class="s-nav" data-tab="contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6" stroke-linecap="round"/></svg>
           <span>연락처</span>
         </button>
       </div>
     </div>
+  </div>
+  <!-- ─────────── 삼성 모양 끝 ─────────── -->
   </div>
 
   <!-- 이 폰을 쓸 지점 고르기 -->
   <div id="pickBranch">
     <div class="bp-card">
       <div class="bp-logo">
-        <svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"></path></svg>
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
       </div>
       <div class="bp-title">이 폰을 쓸 지점을 고르세요</div>
       <div class="bp-sub">고른 지점의 내용만 보입니다.<br>이 기기에만 저장되며, 나중에 바꿀 수 없습니다.</div>
@@ -585,7 +784,7 @@
   </div>
 
   <!-- ============ 관리자 패널 ============ -->
-  <div id="adminOverlay" class="">
+  <div id="adminOverlay">
     <div class="admin-header">
       <h2 id="adminTitle">관리자</h2>
       <div class="row-actions">
@@ -601,12 +800,12 @@
 
   <div class="toast" id="toast"></div>
 
-  <div id="confirmBox" class="">
+  <div id="confirmBox">
     <div class="confirm-card">
-      <div class="confirm-msg" id="confirmMsg">지금 화면에 열려 있는 상태로 파일을 만듭니다.<br>기능이 바뀐 파일을 새로 받았다면 먼저 새로고침 후에 만들어 주세요.</div>
+      <div class="confirm-msg" id="confirmMsg"></div>
       <div class="confirm-actions">
         <button class="btn btn-ghost" id="confirmNo">취소</button>
-        <button class="btn btn-danger" id="confirmYes">만들기</button>
+        <button class="btn btn-danger" id="confirmYes">삭제</button>
       </div>
     </div>
   </div>
@@ -616,18 +815,18 @@
 
 <script>
 /* ============================================================
-   단서 전화 — 크라임씬용 가짜 통화(전화) 앱
-   - 손님 모드 : 키패드 / 최근기록 / 연락처 보기만 가능
-   - 관리자 진입 : 상단 제목("전화")을 5초간 길게 누르기
-                  (관리자 상태에서는 상단 우측 ⋮ 버튼으로도 바로 진입)
+   단서 전화(아이폰) — 크라임씬용 가짜 통화 앱
+   - 손님 모드 : 최근 통화 / 연락처 / 키패드 (즐겨찾기·음성 메일은 빈 화면)
+   - 관리자 진입 : 큰 제목("최근 통화" 등)을 5초간 길게 누르기
+                  (관리자 상태에서는 "편집" 글씨를 눌러도 들어갑니다)
    - 분류 : [지점]{테마}(용의자) — 용의자 하나가 전화기 한 대분 내용
-   - 저장 : 앱을 껐다 켜도 마지막으로 보던 용의자로 다시 시작
    ============================================================ */
 
 /*__CS_DATA_START__ 아래 두 줄이 이 파일에 들어있는 기본 내용입니다. */
-const DATA_VERSION = "2026-10-01-161507";
+const DATA_VERSION = "2026-11-19-163437";
 const EMBEDDED_DATA = {
  "appName": "전화",
+ "skin": "ios",
  "tree": [
   {
    "id": "seedc1",
@@ -640,6 +839,7 @@ const EMBEDDED_DATA = {
       {
        "id": "seeds1",
        "name": "천선생",
+       "skin": "sam",
        "today": "2026-03-25",
        "recents": [
         {
@@ -749,16 +949,91 @@ const EMBEDDED_DATA = {
      ]
     }
    ]
+  },
+  {
+   "id": "xduptjvw",
+   "name": "홍대 2호점",
+   "children": [
+    {
+     "id": "xirc54mi",
+     "name": "인형저택",
+     "suspects": [
+      {
+       "id": "0h9unkd",
+       "name": "김변호",
+       "skin": "ios",
+       "today": "2019-07-11",
+       "recents": [
+        {
+         "id": "j5qt7v4",
+         "kind": "incoming",
+         "name": "박장남",
+         "number": "",
+         "date": "2019-07-10",
+         "time": "20:10",
+         "count": 1,
+         "hd": false,
+         "dur": "40분"
+        }
+       ],
+       "contacts": [
+        {
+         "id": "lbb2ain",
+         "name": "박장남",
+         "numbers": [
+          {
+           "label": "휴대전화",
+           "number": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "z89s3db",
+       "name": "박장남",
+       "skin": "ios",
+       "today": "2019-07-11",
+       "recents": [
+        {
+         "id": "ik88pj8",
+         "kind": "incoming",
+         "name": "김변호",
+         "number": "",
+         "date": "2019-07-10",
+         "time": "20:10",
+         "count": 1,
+         "hd": false,
+         "dur": "40분"
+        }
+       ],
+       "contacts": [
+        {
+         "id": "qkea3le",
+         "name": "김변호",
+         "numbers": [
+          {
+           "label": "휴대전화",
+           "number": ""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 };
 /*__CS_DATA_END__*/
 
-const STORE_KEY = 'cs_phone_data_v1';
-const LAST_KEY  = 'cs_phone_last';
-const VER_KEY   = 'cs_phone_ver';
-const SEEN_KEY  = 'cs_phone_seen';
-const RUN_KEY   = 'cs_phone_runs';
+const STORE_KEY = 'cs_iphone_data_v1';
+const LAST_KEY  = 'cs_iphone_last';
+const VER_KEY   = 'cs_iphone_ver';
+const SEEN_KEY  = 'cs_iphone_seen';
+const RUN_KEY   = 'cs_iphone_runs';
+const BRANCH_KEY = 'cs_iphone_branch';
 
 const $  = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -767,7 +1042,6 @@ const esc = s => String(s == null ? '' : s)
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clone = o => JSON.parse(JSON.stringify(o));
 
-/* ---------- 저장소 ---------- */
 let storageOK = (function(){
   try { localStorage.setItem('__cs_t','1'); localStorage.removeItem('__cs_t'); return true; }
   catch(e){ return false; }
@@ -777,15 +1051,16 @@ let data = null;
 let curSuspectId = '';
 let isAdmin = false;
 let adminOpen = false;
-let tab = 'pad';
+let tab = 'recent';
 let padNum = '';
-let openContactId = '';
-let openRecentId = '';
-let treePath = [];   /* [] | [지점id] | [지점id,테마id] | [지점id,테마id,용의자id] */
-let adminSection = '';   /* '' | 'recents' | 'contacts' — 관리자 오른쪽 칸에 무엇을 여는가 */
+let recFilter = 'all';          /* all | miss */
+let detailView = null;          /* {type:'rec'|'con', id} — 아이폰 모양 상세 화면 */
+let openRecentId = '';          /* 삼성 모양에서 펼쳐 둔 통화 */
+let openContactId = '';         /* 삼성 모양에서 펼쳐 둔 연락처 */
+let treePath = [];
+let adminSection = '';
 
-/* 파일에 들어있는 내용의 지문.
-   DATA_VERSION 을 고치지 않고 내용만 바꿔도 “새 파일”로 알아보게 해준다. */
+/* ---------- 저장 ---------- */
 function fingerprint(o){
   let s;
   try { s = JSON.stringify(o); } catch(e){ return 'x'; }
@@ -798,16 +1073,11 @@ function fingerprint(o){
 }
 const DATA_FP = fingerprint(EMBEDDED_DATA);
 
-let saveFailed = false;      /* 저장이 실패한 적이 있는가 */
-let saveWarned = false;
-let lastSavedAt = '';        /* 마지막으로 저장에 성공한 시각 */
-let savedBytes = 0;
-let persistState = '확인 중';
-let quotaText = '확인 중';
+let saveFailed = false, saveWarned = false;
+let lastSavedAt = '', savedBytes = 0;
+let persistState = '확인 중', quotaText = '확인 중', updState = '확인 안 함';
 let runCount = 0;
 
-/* 브라우저에 “이 사이트 저장 내용을 지우지 말아 달라”고 요청한다.
-   모바일에서 저장 내용이 사라지는 것을 막는 가장 중요한 설정이다. */
 function askPersist(){
   try {
     if(!navigator.storage || !navigator.storage.persist){ persistState = '지원 안 함'; return Promise.resolve(); }
@@ -836,20 +1106,15 @@ function stamp(){
   const d = new Date(), p = n => String(n).padStart(2,'0');
   return p(d.getMonth()+1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
 }
-
 function loadData(){
   let raw = null, box = null;
   if(storageOK){
     try { raw = JSON.parse(localStorage.getItem(STORE_KEY)); } catch(e){ raw = null; }
-    if(raw && raw.data && Array.isArray(raw.data.tree)){
-      box = raw;                                   /* 지금 형식 */
-    } else if(raw && Array.isArray(raw.tree)){
-      /* 옛 형식(내용만 저장)에서 올라온 기기 — 파일 내용으로 새로 시작하되,
-         혹시 모를 경우를 대비해 옛 내용은 따로 백업해 둔다 */
+    if(raw && raw.data && Array.isArray(raw.data.tree)) box = raw;
+    else if(raw && Array.isArray(raw.tree)){
       try { localStorage.setItem(STORE_KEY + '_old', JSON.stringify(raw)); } catch(e){}
       box = null;
     }
-    /* 새 파일이 올라왔으면(버전이나 내용이 다르면) 파일 내용으로 초기화한다 */
     if(box && (box.version !== DATA_VERSION || box.fp !== DATA_FP)) box = null;
   }
   data = box ? box.data : clone(EMBEDDED_DATA);
@@ -857,7 +1122,6 @@ function loadData(){
   normalize();
   if(!box) saveData();
 }
-/* 저장하고 바로 다시 읽어 확인한다. 실패하면 조용히 넘어가지 않고 알린다. */
 function saveData(){
   if(!storageOK){ saveFailed = true; warnSave(); return false; }
   const box = { version: DATA_VERSION, fp: DATA_FP, savedAt: stamp(), data: data };
@@ -876,9 +1140,12 @@ function saveData(){
     return false;
   }
 }
-/* 서버에 더 새 index.html 이 올라와 있으면 받아서 다시 연다.
-   (설치형 앱이 옛 파일을 들고 있어 “내용이 반영 안 되는” 것을 막는다) */
-let updState = '확인 안 함';
+function warnSave(why){
+  if(saveWarned) return;
+  saveWarned = true;
+  setTimeout(() => toast('저장하지 못했습니다' + (why ? ' (' + why + ')' : '') +
+    ' — 관리자 → 도구에서 저장 상태를 확인하세요.'), 400);
+}
 function checkUpdate(manual){
   if(location.protocol.indexOf('http') !== 0){ updState = '파일로 열어 확인 불가'; if(manual) toast('인터넷 주소로 열었을 때만 확인할 수 있습니다'); return; }
   updState = '확인 중';
@@ -894,43 +1161,28 @@ function checkUpdate(manual){
         return;
       }
       let tried = '';
-      try { tried = sessionStorage.getItem('cs_phone_upd') || ''; } catch(e){}
+      try { tried = sessionStorage.getItem('cs_iphone_upd') || ''; } catch(e){}
       if(tried === m[1]){
         updState = '새 파일 ' + m[1] + ' 적용 안 됨';
         toast('새 파일이 있는데 적용되지 않았습니다. 앱을 완전히 닫았다 다시 열어 주세요.');
         if(adminOpen) renderAdmin();
         return;
       }
-      try { sessionStorage.setItem('cs_phone_upd', m[1]); } catch(e){}
+      try { sessionStorage.setItem('cs_iphone_upd', m[1]); } catch(e){}
       updState = '새 내용 받는 중';
       toast('새 내용을 받았습니다. 다시 엽니다…');
       setTimeout(() => location.reload(), 900);
     })
     .catch(() => { updState = '확인 실패(오프라인?)'; if(manual) toast('새 파일을 확인하지 못했습니다'); if(adminOpen) renderAdmin(); });
 }
-function warnSave(why){
-  if(saveWarned) return;
-  saveWarned = true;
-  setTimeout(() => toast('저장하지 못했습니다' + (why ? ' (' + why + ')' : '') +
-    ' — 관리자 → 도구에서 저장 상태를 확인하세요.'), 400);
-}
-function saveLast(){
-  if(!storageOK) return;
-  try { localStorage.setItem(LAST_KEY, curSuspectId || ''); } catch(e){}
-}
-function readLast(){
-  try { return localStorage.getItem(LAST_KEY) || ''; } catch(e){ return ''; }
-}
-function markSeen(){
-  try { localStorage.setItem(SEEN_KEY, '1'); } catch(e){}
-}
-function isFirstRun(){
-  try { return localStorage.getItem(SEEN_KEY) !== '1'; } catch(e){ return true; }
-}
+function saveLast(){ if(storageOK){ try { localStorage.setItem(LAST_KEY, curSuspectId || ''); } catch(e){} } }
+function readLast(){ try { return localStorage.getItem(LAST_KEY) || ''; } catch(e){ return ''; } }
+function markSeen(){ try { localStorage.setItem(SEEN_KEY, '1'); } catch(e){} }
+function isFirstRun(){ try { return localStorage.getItem(SEEN_KEY) !== '1'; } catch(e){ return true; } }
 
-/* 빠진 항목 채우기 (옛 데이터/손으로 고친 데이터 보호) */
 function normalize(){
   if(!Array.isArray(data.tree)) data.tree = [];
+  if(typeof data.skin !== 'string' || !/^(ios|sam)$/.test(data.skin)) data.skin = data.skin || 'ios';
   data.tree.forEach(c1 => {
     c1.id = c1.id || uid(); c1.name = c1.name || '새 지점';
     if(!Array.isArray(c1.children)) c1.children = [];
@@ -940,6 +1192,7 @@ function normalize(){
       c2.suspects.forEach(s => {
         s.id = s.id || uid(); s.name = s.name || '새 용의자';
         if(typeof s.today !== 'string') s.today = '';
+        if(typeof s.skin !== 'string') s.skin = '';   /* '' = 파일 기본 테마를 따름 */
         if(!Array.isArray(s.recents)) s.recents = [];
         if(!Array.isArray(s.contacts)) s.contacts = [];
         s.recents.forEach(r => {
@@ -950,26 +1203,23 @@ function normalize(){
           r.date = r.date || '';
           r.time = r.time || '12:00';
           r.count = Number(r.count) || 1;
-          r.hd = !!r.hd;
+          r.hd = !!r.hd;          /* 삼성 모양에서만 보이는 HD 표시 */
+          r.dur = (typeof r.dur === 'string') ? r.dur.trim() : '';   /* 통화 시간 (예: 40분), 비우면 안 보임 */
         });
         s.contacts.forEach(p => {
           p.id = p.id || uid();
           p.name = p.name || '이름 없음';
           if(!Array.isArray(p.numbers)) p.numbers = [];
-          if(!p.numbers.length) p.numbers = [{ label:'폰', number:'' }];
-          p.numbers.forEach(n => { n.label = n.label || '폰'; n.number = n.number || ''; });
+          if(!p.numbers.length) p.numbers = [{ label:'휴대전화', number:'' }];
+          p.numbers.forEach(n => { n.label = n.label || '휴대전화'; n.number = n.number || ''; });
         });
       });
     });
   });
 }
 
-/* ---------- 이 폰의 지점 잠금 ----------
-   폰 한 대는 한 지점만 본다. 처음 실행할 때 고르고, 그 뒤에는 바꿀 수 없다.
-   다른 지점 내용은 손님 화면에도 관리자 화면에도 나오지 않는다.
-   (바꿔야 하면 주소 끝에 ?reset=1 을 붙여 이 기기 설정을 초기화한다) */
-const BRANCH_KEY = 'cs_phone_branch';
-let branchLock = null;      /* {id, name} — 기기마다 따로 저장된다 */
+/* ---------- 이 폰의 지점 잠금 ---------- */
+let branchLock = null;
 function cookieSet(name, val){
   try { document.cookie = name + '=' + encodeURIComponent(val) + ';path=/;max-age=34560000'; } catch(e){}
 }
@@ -979,7 +1229,6 @@ function cookieGet(name){
     return m ? decodeURIComponent(m[1]) : '';
   } catch(e){ return ''; }
 }
-/* localStorage 가 비어 있으면 쿠키에서 꺼내 되살린다 */
 function keepRead(key){
   let v = '';
   try { v = localStorage.getItem(key) || ''; } catch(e){}
@@ -1009,7 +1258,7 @@ function lockedC1(){
   if(byName){ branchLock = { id:byName.id, name:byName.name }; saveBranch(); return byName; }
   return null;
 }
-/* PC(편집용)에서는 잠그지 않는다 — 제작자는 전체를 봐야 한다 */
+function isWide(){ return window.matchMedia('(min-width:1000px) and (pointer:fine)').matches; }
 function branchLocked(){ return !isWide() && !!lockedC1(); }
 function treeMinDepth(){ return branchLocked() ? 1 : 0; }
 function enforceBranchLock(){
@@ -1021,7 +1270,6 @@ function suspectAllowed(hit){
   const lk = branchLocked() ? lockedC1() : null;
   return !lk || (hit && hit.c1.id === lk.id);
 }
-/* 이 폰을 쓸 지점 고르기 — 지점 이름만 보여준다 (내용은 나오지 않는다) */
 function renderBranchPicker(){
   const box = $('#pickBranch'), list = $('#branchList');
   if(!box || !list) return;
@@ -1046,7 +1294,6 @@ function renderBranchPicker(){
   });
   box.classList.add('show');
 }
-/* 손님 화면에 열려 있는 용의자가 잠긴 지점 밖이면 지점 안쪽으로 옮긴다 */
 function fixSuspectForBranch(){
   const hit = findSuspect(curSuspectId);
   if(hit && suspectAllowed(hit)) return;
@@ -1061,10 +1308,7 @@ function allSuspects(){
   data.tree.forEach(c1 => c1.children.forEach(c2 => c2.suspects.forEach(s => out.push({ c1, c2, s }))));
   return out;
 }
-function findSuspect(id){
-  return allSuspects().find(x => x.s.id === id) || null;
-}
-/* 이 폰에서 볼 수 있는 용의자 (지점이 잠겨 있으면 그 지점 안쪽만) */
+function findSuspect(id){ return allSuspects().find(x => x.s.id === id) || null; }
 function allowedSuspects(){
   const lk = branchLocked() ? lockedC1() : null;
   return lk ? allSuspects().filter(x => x.c1.id === lk.id) : allSuspects();
@@ -1076,14 +1320,12 @@ function curSus(){
   if(first){ curSuspectId = first.s.id; saveLast(); return first.s; }
   return null;
 }
-function pathLabel(c1, c2, s){
-  return '[' + c1.name + ']{' + c2.name + '}(' + s.name + ')';
-}
+function pathLabel(c1, c2, s){ return '[' + c1.name + ']{' + c2.name + '}(' + s.name + ')'; }
 function findC1(){ return data.tree.find(c => c.id === treePath[0]) || null; }
 function findC2(){ const a = findC1(); return a ? (a.children.find(c => c.id === treePath[1]) || null) : null; }
 function findSus(){ const b = findC2(); return b ? (b.suspects.find(c => c.id === treePath[2]) || null) : null; }
 
-/* ---------- 날짜/시간 ---------- */
+/* ---------- 날짜 / 시간 ---------- */
 const WEEK = ['일','월','화','수','목','금','토'];
 function todayStr(){
   const d = new Date();
@@ -1092,8 +1334,7 @@ function todayStr(){
 function baseToday(s){ return (s && s.today) ? s.today : todayStr(); }
 function parseDate(str){
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
-  if(!m) return null;
-  return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
+  return m ? new Date(Number(m[1]), Number(m[2])-1, Number(m[3])) : null;
 }
 function shiftDate(str, days){
   const d = parseDate(str) || new Date();
@@ -1105,15 +1346,6 @@ function dayDiff(fromStr, toStr){
   if(!a || !b) return 0;
   return Math.round((b - a) / 86400000);
 }
-function groupLabel(dateStr, today){
-  if(!dateStr) return '오늘';
-  const diff = dayDiff(dateStr, today);       /* 기준일 - 기록일 */
-  if(diff === 0) return '오늘';
-  if(diff === 1) return '어제';
-  const d = parseDate(dateStr);
-  if(!d) return '오늘';
-  return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일';
-}
 function timeLabel(t){
   const m = /^(\d{1,2}):(\d{2})$/.exec(t || '');
   if(!m) return '';
@@ -1122,9 +1354,27 @@ function timeLabel(t){
   h = h % 12; if(h === 0) h = 12;
   return ap + ' ' + h + ':' + m[2];
 }
-
-/* ---------- 날짜/시간 입력 변환 (문자 앱과 같은 방식) ---------- */
-/* 20260504 → 2026-05-04, 2026.5.4 / 26-5-4 / 0504 도 인식. 빈 값은 '' */
+/* 아이폰 최근 통화 오른쪽 표시 : 오늘이면 시간, 어제면 "어제", 일주일 안이면 요일, 그 전이면 날짜 */
+function rightLabel(r, today){
+  const d = r.date || today;
+  const diff = dayDiff(d, today);
+  if(diff === 0) return timeLabel(r.time);
+  if(diff === 1) return '어제';
+  const dt = parseDate(d);
+  if(!dt) return '';
+  if(diff > 1 && diff < 7) return WEEK[dt.getDay()] + '요일';
+  return dt.getFullYear() + '. ' + (dt.getMonth()+1) + '. ' + dt.getDate() + '.';
+}
+function fullWhen(r, today){
+  const dt = parseDate(r.date || today);
+  if(!dt) return timeLabel(r.time);
+  return (dt.getMonth()+1) + '월 ' + dt.getDate() + '일 ' + timeLabel(r.time);
+}
+function formatKoreanDate(iso){
+  const d = parseDate(iso);
+  if(!d) return iso || '';
+  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일';
+}
 function parseDateInput(v){
   const s = String(v || '').trim();
   if(!s) return '';
@@ -1144,7 +1394,6 @@ function parseDateInput(v){
   if(d.getFullYear() !== y || d.getMonth() !== mo-1 || d.getDate() !== da) return null;
   return y + '-' + String(mo).padStart(2,'0') + '-' + String(da).padStart(2,'0');
 }
-/* 1450 → 14:50, 930 → 09:30, "오후 2:50" → 14:50 */
 function parseTimeInput(v){
   const s = String(v || '').trim();
   if(!s) return '';
@@ -1166,17 +1415,9 @@ function parseTimeInput(v){
   } else if(h > 23) return null;
   return String(h).padStart(2,'0') + ':' + String(mi).padStart(2,'0');
 }
-function dateInputText(iso){
-  if(!iso) return '';
-  return String(iso).replace(/-/g, '');
-}
-function formatKoreanDate(iso){
-  const d = parseDate(iso);
-  if(!d) return iso || '';
-  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일';
-}
+function dateInputText(iso){ return iso ? String(iso).replace(/-/g, '') : ''; }
 
-/* ---------- 번호 표시 ---------- */
+/* ---------- 번호 ---------- */
 function fmtNum(v){
   const n = String(v || '').replace(/[^\d+*#]/g, '');
   if(!/^\d+$/.test(n)) return String(v || '');
@@ -1195,55 +1436,212 @@ function fmtNum(v){
   return n;
 }
 
-/* ---------- 아이콘 ---------- */
-/* 통화 종류 아이콘 : 수화기 + 화살표 (사진과 같은 모양)
-   수신 초록 ↙ / 발신 주황 ↗ / 부재중·거절 빨강 — 튕겨 나가는 화살표 */
-const IC_COLOR = { incoming:'#0f8b30', outgoing:'#de690b', missed:'#d93b28', rejected:'#d93b28', blocked:'#8a9299' };
-const HANDSET = '<path transform="translate(-1.2 5.4) scale(0.66)" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/>';
-function icSvg(kind, arrow){
-  const c = IC_COLOR[kind] || '#242424';
-  return '<svg viewBox="0 0 24 24">' +
-    '<g fill="' + c + '">' + HANDSET + '</g>' +
-    '<g fill="none" stroke="' + c + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
-      arrow + '</g>' +
-  '</svg>';
+/* ---------- 통화 종류 ---------- */
+const KIND_NAME = { incoming:'수신 통화', outgoing:'발신 통화', missed:'부재중 전화', rejected:'거절한 통화', blocked:'차단된 통화' };
+const KIND_SHORT = { incoming:'수신', outgoing:'발신', missed:'부재중', rejected:'거절', blocked:'차단' };
+/* 아이폰은 발신 통화에만 화살표를 붙인다 */
+const IC_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 18.6L18.6 5.4"/><path d="M9.6 5.4h9v9"/></svg>';
+
+/* ---------- 손님 화면 ---------- */
+function recContact(s, r){
+  if(r.name){
+    const byName = s.contacts.find(p => p.name.trim() === r.name.trim());
+    if(byName) return byName;
+  }
+  const digits = (r.number || '').replace(/\D/g,'');
+  if(digits){
+    const byNum = s.contacts.find(p => p.numbers.some(n => n.number.replace(/\D/g,'') === digits));
+    if(byNum) return byNum;
+  }
+  return null;
 }
-const IC = {
-  /* 수신 : 수화기 쪽(왼쪽 아래)으로 들어오는 화살표 */
-  incoming : icSvg('incoming', '<path d="M21.6 2.6L13.2 11"/><path d="M18.6 11h-5.4V5.6"/>'),
-  /* 발신 : 바깥(오른쪽 위)으로 나가는 화살표 */
-  outgoing : icSvg('outgoing', '<path d="M13.2 11L21.6 2.6"/><path d="M16.2 2.6h5.4V8"/>'),
-  /* 부재중 : 들어오다 튕겨서 바깥 왼쪽 위로 나가는 화살표 */
-  missed   : icSvg('missed',   '<path d="M21.8 5.2L16.5 10.8L11.2 5.4"/><path d="M11.2 5.4h4.2M11.2 5.4v4.2"/>'),
-  /* 거절 : 들어오다 튕겨서 왔던 쪽(오른쪽 위)으로 되돌아가는 화살표 */
-  rejected : icSvg('rejected', '<path d="M11.2 5.2L16.5 10.8L21.8 5.4"/><path d="M21.8 5.4h-4.2M21.8 5.4v4.2"/>'),
-  /* 차단 : 금지 표시 */
-  blocked  : '<svg viewBox="0 0 24 24" fill="none" stroke="#8a9299" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M5.5 5.5l13 13"/></svg>'
-};
-const KIND_NAME = { incoming:'수신', outgoing:'발신', missed:'부재중', rejected:'거절', blocked:'차단' };
-const AV_COLORS = ['#8fb9e8','#7fcfae','#f0b27a','#b6a7e0','#8fd0d6','#e8a3b8','#a8c98a','#9fb0d8'];
-function avColor(name){
-  let h = 0; const s = String(name || '');
-  for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return AV_COLORS[h % AV_COLORS.length];
+function recNumber(s, r){
+  if(r.number) return r.number;
+  const p = recContact(s, r);
+  if(p){
+    const n = p.numbers.find(x => x.number);
+    if(n) return n.number;
+  }
+  return '';
+}
+function recName(s, r){
+  if(r.name) return r.name;
+  const p = recContact(s, r);
+  if(p) return p.name;
+  return fmtNum(r.number) || '알 수 없음';
+}
+function recLabel(s, r){
+  const p = recContact(s, r);
+  const num = recNumber(s, r);
+  if(p){
+    const hit = p.numbers.find(n => n.number.replace(/\D/g,'') === String(num).replace(/\D/g,''));
+    return (hit && hit.label) || p.numbers[0].label || '휴대전화';
+  }
+  return r.number ? '' : '';
+}
+function sortedRecents(s){
+  const today = baseToday(s);
+  return s.recents.slice().sort((a, b) => {
+    const da = a.date || today, db = b.date || today;
+    if(da !== db) return da < db ? 1 : -1;
+    return (a.time || '') < (b.time || '') ? 1 : -1;
+  });
+}
+function renderRecents(){
+  const s = curSus();
+  const box = $('#recentList');
+  if(!s){ box.innerHTML = emptyMsg(); return; }
+  let list = sortedRecents(s);
+  if(recFilter === 'miss') list = list.filter(r => r.kind === 'missed' || r.kind === 'rejected');
+  if(!list.length){
+    box.innerHTML = '<div class="empty">' + (recFilter === 'miss' ? '부재중 전화 없음' : '최근 통화 없음') + '</div>';
+    return;
+  }
+  const today = baseToday(s);
+  box.innerHTML = list.map(r => {
+    const miss = (r.kind === 'missed' || r.kind === 'rejected');
+    const sub = recLabel(s, r) || KIND_NAME[r.kind];
+    return '<div class="row" data-rid="' + r.id + '">' +
+      '<div class="r-ic">' + (r.kind === 'outgoing' ? IC_OUT : '') + '</div>' +
+      '<div class="r-body">' +
+        '<div class="r-name' + (miss ? ' miss' : '') + '">' + esc(recName(s, r)) +
+          (r.count > 1 ? ' <span class="cnt">(' + r.count + ')</span>' : '') + '</div>' +
+        '<div class="r-sub">' + esc(sub) + '</div>' +
+      '</div>' +
+      '<div class="r-right">' +
+        '<span class="r-time">' + esc(rightLabel(r, today)) + '</span>' +
+        '<span class="r-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.4"/><path d="M12 10.6v6.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></svg></span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  box.querySelectorAll('.row').forEach(el => {
+    el.addEventListener('click', () => openDetail('rec', el.dataset.rid));
+  });
+}
+function emptyMsg(){
+  return '<div class="empty">보여줄 내용이 없습니다.<br>관리자 모드에서 용의자를 만들어 주세요.<br><br>' +
+    '(큰 제목을 5초 길게 누르면<br>관리자 모드로 들어갑니다)</div>';
+}
+const CHO = ['ㄱ','ㄱ','ㄴ','ㄷ','ㄷ','ㄹ','ㅁ','ㅂ','ㅂ','ㅅ','ㅅ','ㅇ','ㅈ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function indexOf(name){
+  const c = (name || '').trim().charAt(0);
+  if(!c) return '#';
+  const code = c.charCodeAt(0);
+  if(code >= 0xAC00 && code <= 0xD7A3) return CHO[Math.floor((code - 0xAC00) / 588)];
+  if(/[a-zA-Z]/.test(c)) return c.toUpperCase();
+  return '#';
+}
+function renderContacts(){
+  const s = curSus();
+  const box = $('#contactList');
+  if(!s){ box.innerHTML = emptyMsg(); return; }
+  const list = s.contacts.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  if(!list.length){ box.innerHTML = '<div class="empty">연락처 없음</div>'; return; }
+  let html = '', lastIdx = null;
+  list.forEach(p => {
+    const idx = indexOf(p.name);
+    if(idx !== lastIdx){ html += '<div class="sec-head">' + esc(idx) + '</div>'; lastIdx = idx; }
+    html += '<div class="row sep" data-cid="' + p.id + '">' +
+      '<div class="r-body"><div class="r-name">' + esc(p.name) + '</div></div>' +
+    '</div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll('.row').forEach(el => {
+    el.addEventListener('click', () => openDetail('con', el.dataset.cid));
+  });
 }
 
-/* ---------- 손님 화면 : 키패드 ---------- */
+/* ---------- 상세 화면 ---------- */
+function openDetail(type, id){
+  detailView = { type: type, id: id };
+  renderDetail();
+}
+function closeDetail(){ detailView = null; $('#detail').classList.remove('on'); }
+function initials(name){
+  const t = String(name || '').trim();
+  if(!t) return '?';
+  const code = t.charCodeAt(0);
+  if(code >= 0xAC00 && code <= 0xD7A3) return t.slice(0, 1);
+  return t.slice(0, 2).toUpperCase();
+}
+function actIconsHtml(){
+  return '<div class="d-acts">' +
+    '<div class="d-act"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.4 1.3 4.6 3.4 6L5.7 20l3.6-1.8c.9.2 1.8.3 2.7.3 5.1 0 9-3.4 9-7.9S17.1 3 12 3z"/></svg></div><span>메시지</span></div>' +
+    '<div class="d-act"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg></div><span>통화</span></div>' +
+    '<div class="d-act"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h11c1.1 0 2 .9 2 2v2.3l4-2.6c.3-.2.8 0 .8.4v7.8c0 .4-.5.6-.8.4L17 13.7V16c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z"/></svg></div><span>FaceTime</span></div>' +
+    '<div class="d-act"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5h18v11H3z" opacity=".25"/><path d="M3 6.5l9 6 9-6M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><span>메일</span></div>' +
+  '</div>';
+}
+function renderDetail(){
+  if(!detailView){ $('#detail').classList.remove('on'); return; }
+  const s = curSus();
+  if(!s){ closeDetail(); return; }
+  const body = $('#detailBody');
+  const today = baseToday(s);
+
+  if(detailView.type === 'rec'){
+    const r = s.recents.find(x => x.id === detailView.id);
+    if(!r){ closeDetail(); return; }
+    $('#detailBackTxt').textContent = '최근 통화';
+    const name = recName(s, r);
+    const num = recNumber(s, r);
+    const miss = (r.kind === 'missed' || r.kind === 'rejected');
+    /* 같은 상대와의 통화 모두 모아 보여준다 (아이폰 통화 상세) */
+    const digits = String(num).replace(/\D/g,'');
+    const same = sortedRecents(s).filter(x => {
+      if(digits) return String(recNumber(s, x)).replace(/\D/g,'') === digits;
+      return recName(s, x) === name;
+    });
+    body.innerHTML =
+      '<div class="d-head">' +
+        '<div class="d-av">' + esc(initials(name)) + '</div>' +
+        '<div class="d-name' + (miss ? ' miss' : '') + '">' + esc(name) + '</div>' +
+        (num ? '<div class="d-sub">' + esc(recLabel(s, r) || '휴대전화') + ' ' + esc(fmtNum(num)) + '</div>' : '') +
+      '</div>' +
+      actIconsHtml() +
+      '<div class="card-title">최근 통화</div>' +
+      '<div class="card">' +
+        same.map(x =>
+          '<div class="c-line">' +
+            '<div class="ic">' + (x.kind === 'outgoing' ? IC_OUT : '') + '</div>' +
+            '<div class="t1">' + esc(KIND_NAME[x.kind]) +
+              (x.count > 1 ? ' (' + x.count + ')' : '') + '</div>' +
+            '<div class="t2">' + esc(fullWhen(x, today)) + '</div>' +
+            (x.dur ? '<div class="t2 t3">' + esc(x.dur) + '</div>' : '') +
+          '</div>').join('') +
+      '</div>';
+  } else {
+    const p = s.contacts.find(x => x.id === detailView.id);
+    if(!p){ closeDetail(); return; }
+    $('#detailBackTxt').textContent = '연락처';
+    body.innerHTML =
+      '<div class="d-head">' +
+        '<div class="d-av">' + esc(initials(p.name)) + '</div>' +
+        '<div class="d-name">' + esc(p.name) + '</div>' +
+      '</div>' +
+      actIconsHtml() +
+      '<div class="card">' +
+        p.numbers.filter(n => n.number).map(n =>
+          '<div class="c-row"><div class="c-label">' + esc(n.label || '휴대전화') + '</div>' +
+          '<div class="c-value">' + esc(fmtNum(n.number)) + '</div></div>').join('') +
+      '</div>';
+  }
+  $('#detail').classList.add('on');
+}
+
+/* ---------- 키패드 ---------- */
 const KEYS = [
-  ['1','',''], ['2','','ABC'], ['3','','DEF'],
-  ['4','ㄱㅋ','GHI'], ['5','ㄴㄹ','JKL'], ['6','ㄷㅌ','MNO'],
-  ['7','ㅂㅍ','PQRS'], ['8','ㅅㅎ','TUV'], ['9','ㅈㅊ','WXYZ'],
-  ['*','',''], ['0','ㅇㅁ','+'], ['#','','']
+  ['1',''], ['2','ABC'], ['3','DEF'],
+  ['4','GHI'], ['5','JKL'], ['6','MNO'],
+  ['7','PQRS'], ['8','TUV'], ['9','WXYZ'],
+  ['*',''], ['0','+'], ['#','']
 ];
 function buildPad(){
   $('#padGrid').innerHTML = KEYS.map(k => {
     const sym = (k[0] === '*' || k[0] === '#');
-    const sub = (k[1] || k[2])
-      ? '<div class="kl">' + (k[1] ? '<b>' + k[1] + '</b>' : '') + (k[2] || '') + '</div>'
-      : '';
     return '<div class="key' + (sym ? ' sym' : '') + '" data-k="' + k[0] + '">' +
-             '<div class="kn">' + k[0] + '</div>' + sub +
-           '</div>';
+      '<div class="kn">' + k[0] + '</div>' + (k[1] ? '<div class="kl">' + k[1] + '</div>' : '') +
+    '</div>';
   }).join('');
   $('#padGrid').addEventListener('click', e => {
     const key = e.target.closest('.key');
@@ -1265,190 +1663,256 @@ function renderPad(){
   $('#btnPadBack').classList.toggle('on', !!padNum);
 }
 
-/* ---------- 손님 화면 : 최근기록 ---------- */
-/* 이 기록과 이어지는 연락처 (이름이 같거나, 번호가 같은 사람) */
-function recContact(s, r){
-  if(r.name){
-    const byName = s.contacts.find(p => p.name.trim() === r.name.trim());
-    if(byName) return byName;
-  }
-  const digits = (r.number || '').replace(/\D/g,'');
-  if(digits){
-    const byNum = s.contacts.find(p => p.numbers.some(n => n.number.replace(/\D/g,'') === digits));
-    if(byNum) return byNum;
-  }
-  return null;
+/* ============================================================
+   삼성 모양 (skin-sam) — 같은 내용을 삼성 전화앱처럼 보여준다
+   ============================================================ */
+const S_IC_COLOR = { incoming:'#0f8b30', outgoing:'#de690b', missed:'#d93b28', rejected:'#d93b28', blocked:'#8a9299' };
+const S_HANDSET = '<path transform="translate(-1.2 5.4) scale(0.66)" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/>';
+function sIcSvg(kind, arrow){
+  const c = S_IC_COLOR[kind] || '#242424';
+  return '<svg viewBox="0 0 24 24">' +
+    '<g fill="' + c + '">' + S_HANDSET + '</g>' +
+    '<g fill="none" stroke="' + c + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+      arrow + '</g></svg>';
 }
-/* 기록에 번호가 없으면 같은 사람의 연락처 번호를 쓴다 */
-function recNumber(s, r){
-  if(r.number) return r.number;
-  const p = recContact(s, r);
-  if(p){
-    const n = p.numbers.find(x => x.number);
-    if(n) return n.number;
-  }
-  return '';
+const S_IC = {
+  incoming : sIcSvg('incoming', '<path d="M21.6 2.6L13.2 11"/><path d="M18.6 11h-5.4V5.6"/>'),
+  outgoing : sIcSvg('outgoing', '<path d="M13.2 11L21.6 2.6"/><path d="M16.2 2.6h5.4V8"/>'),
+  missed   : sIcSvg('missed',   '<path d="M21.8 5.2L16.5 10.8L11.2 5.4"/><path d="M11.2 5.4h4.2M11.2 5.4v4.2"/>'),
+  rejected : sIcSvg('rejected', '<path d="M11.2 5.2L16.5 10.8L21.8 5.4"/><path d="M21.8 5.4h-4.2M21.8 5.4v4.2"/>'),
+  blocked  : '<svg viewBox="0 0 24 24" fill="none" stroke="#8a9299" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M5.5 5.5l13 13"/></svg>'
+};
+const S_KIND = { incoming:'수신', outgoing:'발신', missed:'부재중', rejected:'거절', blocked:'차단' };
+const AV_COLORS = ['#8fb9e8','#7fcfae','#f0b27a','#b6a7e0','#8fd0d6','#e8a3b8','#a8c98a','#9fb0d8'];
+function avColor(name){
+  let h = 0; const s = String(name || '');
+  for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return AV_COLORS[h % AV_COLORS.length];
 }
-function recentName(s, r){
-  if(r.name) return r.name;
-  const p = recContact(s, r);
-  if(p) return p.name;
-  return fmtNum(r.number) || '알 수 없음';
+/* 삼성은 날짜 머리글(오늘 / 어제 / 9월 20일 일요일)로 묶는다 */
+function groupLabel(dateStr, today){
+  if(!dateStr) return '오늘';
+  const diff = dayDiff(dateStr, today);
+  if(diff === 0) return '오늘';
+  if(diff === 1) return '어제';
+  const d = parseDate(dateStr);
+  if(!d) return '오늘';
+  return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일';
 }
-function sortedRecents(s){
-  const today = baseToday(s);
-  return s.recents.slice().sort((a, b) => {
-    const da = a.date || today, db = b.date || today;
-    if(da !== db) return da < db ? 1 : -1;
-    return (a.time || '') < (b.time || '') ? 1 : -1;
+const S_KEYS = [
+  ['1','',''], ['2','','ABC'], ['3','','DEF'],
+  ['4','ㄱㅋ','GHI'], ['5','ㄴㄹ','JKL'], ['6','ㄷㅌ','MNO'],
+  ['7','ㅂㅍ','PQRS'], ['8','ㅅㅎ','TUV'], ['9','ㅈㅊ','WXYZ'],
+  ['*','',''], ['0','ㅇㅁ','+'], ['#','','']
+];
+function buildSamPad(){
+  $('#sPadGrid').innerHTML = S_KEYS.map(k => {
+    const sym = (k[0] === '*' || k[0] === '#');
+    const sub = (k[1] || k[2])
+      ? '<div class="s-kl">' + (k[1] ? '<b>' + k[1] + '</b>' : '') + (k[2] || '') + '</div>' : '';
+    return '<div class="s-key' + (sym ? ' sym' : '') + '" data-k="' + k[0] + '">' +
+      '<div class="s-kn">' + k[0] + '</div>' + sub + '</div>';
+  }).join('');
+  $('#sPadGrid').addEventListener('click', e => {
+    const key = e.target.closest('.s-key');
+    if(!key) return;
+    padNum += key.dataset.k;
+    renderSamPad();
   });
 }
-function renderRecents(){
+function renderSamPad(){
+  $('#sPadNum').textContent = fmtNum(padNum) || '';
   const s = curSus();
-  const box = $('#recentList');
-  if(!s){ box.innerHTML = emptyMsg(); return; }
-  const list = sortedRecents(s);
-  if(!list.length){
-    box.innerHTML = '<div class="empty">최근 통화 기록이 없습니다.</div>';
-    return;
+  let sub = '';
+  if(padNum && s){
+    const digits = padNum.replace(/\D/g,'');
+    const hit = s.contacts.find(p => p.numbers.some(n => n.number.replace(/\D/g,'') === digits));
+    if(hit) sub = hit.name;
   }
+  $('#sPadSub').textContent = sub;
+  $('#sBtnPadBack').classList.toggle('on', !!padNum);
+}
+function samEmpty(){
+  return '<div class="s-empty">보여줄 내용이 없습니다.<br>관리자 모드에서 용의자를 만들어 주세요.<br><br>' +
+    '(제목 “전화”를 5초 길게 누르면<br>관리자 모드로 들어갑니다)</div>';
+}
+function renderSamRecents(){
+  const s = curSus();
+  const box = $('#sRecentList');
+  if(!s){ box.innerHTML = samEmpty(); return; }
+  const list = sortedRecents(s);
+  if(!list.length){ box.innerHTML = '<div class="s-empty">최근 통화 기록이 없습니다.</div>'; return; }
   const today = baseToday(s);
   let html = '', lastLabel = null, open = false;
   list.forEach(r => {
     const label = groupLabel(r.date, today);
     if(label !== lastLabel){
       if(open) html += '</div>';
-      html += '<div class="grp-label">' + esc(label) + '</div><div class="card">';
+      html += '<div class="s-grp">' + esc(label) + '</div><div class="s-card">';
       lastLabel = label; open = true;
     } else {
-      html += '<div class="rec-div"></div>';
+      html += '<div class="s-div"></div>';
     }
     const miss = (r.kind === 'missed');
     const shown = (openRecentId === r.id);
     html +=
       '<div>' +
-        '<div class="rec-row" data-rid="' + r.id + '">' +
-          '<div class="rec-ic' + (miss ? ' miss' : '') + '">' + (IC[r.kind] || IC.incoming) + '</div>' +
-          '<div class="rec-body"><div class="rec-name' + (miss ? ' miss' : '') + '">' +
-            esc(recentName(s, r)) + (r.count > 1 ? ' <span class="cnt">(' + r.count + ')</span>' : '') +
+        '<div class="s-row" data-rid="' + r.id + '">' +
+          '<div class="s-ic">' + (S_IC[r.kind] || S_IC.incoming) + '</div>' +
+          '<div class="s-body"><div class="s-name' + (miss ? ' miss' : '') + '">' +
+            esc(recName(s, r)) + (r.count > 1 ? ' <span class="cnt">(' + r.count + ')</span>' : '') +
           '</div></div>' +
-          '<div class="rec-right"><div class="rec-time">' + esc(timeLabel(r.time)) + '</div>' +
-            (r.hd ? '<div class="rec-hd">HD</div>' : '') +
-          '</div>' +
+          '<div class="s-right"><div class="s-time">' + esc(timeLabel(r.time)) + '</div>' +
+            (r.hd ? '<div class="s-hdtag">HD</div>' : '') + '</div>' +
         '</div>' +
-        (shown ? recentOpenHtml(s, r, today) : '') +
+        (shown ? samRecentOpen(s, r, today) : '') +
       '</div>';
   });
   if(open) html += '</div>';
   box.innerHTML = html;
-  box.querySelectorAll('.rec-row').forEach(el => {
+  box.querySelectorAll('.s-row').forEach(el => {
     el.addEventListener('click', () => {
       openRecentId = (openRecentId === el.dataset.rid) ? '' : el.dataset.rid;
-      renderRecents();
+      renderSamRecents();
     });
   });
 }
-function recentOpenHtml(s, r, today){
+function samRecentOpen(s, r, today){
   const num = recNumber(s, r);
-  const p = recContact(s, r);
-  const label = (p && p.numbers.find(n => n.number === num) ? p.numbers.find(n => n.number === num).label : '폰');
-  return '<div class="rec-open">' +
-    '<div class="rec-kind">' + esc(KIND_NAME[r.kind] || '수신') + ' · ' +
+  return '<div class="s-open">' +
+    '<div class="s-kind">' + esc(S_KIND[r.kind] || '수신') + (r.dur ? ', ' + esc(r.dur) : '') + ' · ' +
       esc(groupLabel(r.date, today)) + ' ' + esc(timeLabel(r.time)) + '</div>' +
-    '<div class="ct-num"><span>' + esc(label) + '</span>' + (num ? esc(fmtNum(num)) : '번호 없음') + '</div>' +
-    actIconsHtml() +
+    '<div class="s-cnum"><span>' + esc(recLabel(s, r) || '폰') + '</span>' +
+      (num ? esc(fmtNum(num)) : '번호 없음') + '</div>' +
+    samActs() +
   '</div>';
 }
-function emptyMsg(){
-  return '<div class="empty">보여줄 내용이 없습니다.<br>관리자 모드에서 용의자를 만들어 주세요.<br><br>' +
-         '(제목 “전화”를 5초 길게 누르면<br>관리자 모드로 들어갑니다)</div>';
-}
-
-/* ---------- 손님 화면 : 연락처 ---------- */
-const CHO = ['ㄱ','ㄱ','ㄴ','ㄷ','ㄷ','ㄹ','ㅁ','ㅂ','ㅂ','ㅅ','ㅅ','ㅇ','ㅈ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-function indexOf(name){
-  const c = (name || '').trim().charAt(0);
-  if(!c) return '#';
-  const code = c.charCodeAt(0);
-  if(code >= 0xAC00 && code <= 0xD7A3) return CHO[Math.floor((code - 0xAC00) / 588)];
-  if(/[a-zA-Z]/.test(c)) return c.toUpperCase();
-  return '#';
-}
-function renderContacts(){
+function renderSamContacts(){
   const s = curSus();
-  const box = $('#contactList');
-  if(!s){ box.innerHTML = emptyMsg(); return; }
+  const box = $('#sContactList');
+  if(!s){ box.innerHTML = samEmpty(); return; }
   const list = s.contacts.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-  if(!list.length){
-    box.innerHTML = '<div class="empty">연락처가 없습니다.</div>';
-    return;
-  }
+  if(!list.length){ box.innerHTML = '<div class="s-empty">연락처가 없습니다.</div>'; return; }
   let html = '', lastIdx = null, cardOpen = false;
   list.forEach(p => {
     const idx = indexOf(p.name);
     if(idx !== lastIdx){
       if(cardOpen) html += '</div>';
-      html += '<div class="ct-idx">' + esc(idx) + '</div><div class="card">';
+      html += '<div class="s-cidx">' + esc(idx) + '</div><div class="s-card">';
       lastIdx = idx; cardOpen = true;
     } else {
-      html += '<div class="rec-div"></div>';
+      html += '<div class="s-div"></div>';
     }
     const open = (openContactId === p.id);
     html +=
       '<div>' +
-        '<div class="ct-row' + (open ? ' open' : '') + '" data-cid="' + p.id + '">' +
-          '<div class="ct-av" style="background:' + avColor(p.name) + '">' +
+        '<div class="s-crow' + (open ? ' open' : '') + '" data-cid="' + p.id + '">' +
+          '<div class="s-cav" style="background:' + avColor(p.name) + '">' +
             '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.4" r="3.8"/><path d="M12 13.4c-3.7 0-6.6 2.1-7.2 5.6h14.4c-.6-3.5-3.5-5.6-7.2-5.6z"/></svg>' +
           '</div>' +
-          '<div class="ct-name">' + esc(p.name) + '</div>' +
-          '<svg class="ct-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
+          '<div class="s-cname">' + esc(p.name) + '</div>' +
+          '<svg class="s-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
         '</div>' +
-        (open ? contactOpenHtml(p) : '') +
+        (open ? samContactOpen(p) : '') +
       '</div>';
   });
   if(cardOpen) html += '</div>';
   box.innerHTML = html;
-  box.querySelectorAll('.ct-row').forEach(el => {
+  box.querySelectorAll('.s-crow').forEach(el => {
     el.addEventListener('click', () => {
       openContactId = (openContactId === el.dataset.cid) ? '' : el.dataset.cid;
-      renderContacts();
+      renderSamContacts();
     });
   });
 }
-function contactOpenHtml(p){
+function samContactOpen(p){
   const nums = p.numbers.filter(n => n.number).map(n =>
-    '<div class="ct-num"><span>' + esc(n.label || '폰') + '</span>' + esc(fmtNum(n.number)) + '</div>'
+    '<div class="s-cnum"><span>' + esc(n.label || '폰') + '</span>' + esc(fmtNum(n.number)) + '</div>'
   ).join('');
-  return '<div class="ct-open">' + (nums || '<div class="ct-num"><span>폰</span>-</div>') +
-    actIconsHtml() + '</div>';
+  return '<div class="s-copen">' + (nums || '<div class="s-cnum"><span>폰</span>-</div>') +
+    samActs() + '</div>';
 }
-function actIconsHtml(){
-  return '<div class="ct-acts">' +
-      '<div class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg><span class="hd">HD</span></div>' +
-      '<div class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.4 1.3 4.6 3.4 6L5.7 20l3.6-1.8c.9.2 1.8.3 2.7.3 5.1 0 9-3.4 9-7.9S17.1 3 12 3z"/></svg></div>' +
-      '<div class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h11c1.1 0 2 .9 2 2v2.3l4-2.6c.3-.2.8 0 .8.4v7.8c0 .4-.5.6-.8.4L17 13.7V16c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z"/></svg></div>' +
-      '<div class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.6"/></svg></div>' +
-    '</div>';
+function samActs(){
+  return '<div class="s-cacts">' +
+    '<div class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg><span class="s-hd">HD</span></div>' +
+    '<div class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.4 1.3 4.6 3.4 6L5.7 20l3.6-1.8c.9.2 1.8.3 2.7.3 5.1 0 9-3.4 9-7.9S17.1 3 12 3z"/></svg></div>' +
+    '<div class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h11c1.1 0 2 .9 2 2v2.3l4-2.6c.3-.2.8 0 .8.4v7.8c0 .4-.5.6-.8.4L17 13.7V16c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z"/></svg></div>' +
+    '<div class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.6"/></svg></div>' +
+  '</div>';
+}
+
+/* ============================================================
+   테마(스킨) 고르기
+   순서 : 이 폰 설정 > 이 용의자 설정 > 파일 기본값
+   ============================================================ */
+const SKINS = [
+  { id:'ios', name:'아이폰', bar:'#ffffff' },
+  { id:'sam', name:'삼성',   bar:'#f5f5f5' }
+];
+const SKIN_KEY = 'cs_phone_u_skin';
+function skinById(id){ return SKINS.find(s => s.id === id) || SKINS[0]; }
+function fileSkin(){ return skinById(data && data.skin ? data.skin : 'ios').id; }
+function suspectSkin(){
+  const s = curSus();
+  return (s && s.skin && SKINS.some(x => x.id === s.skin)) ? s.skin : '';
+}
+function deviceSkin(){
+  try {
+    const v = localStorage.getItem(SKIN_KEY);
+    return (v && SKINS.some(s => s.id === v)) ? v : null;
+  } catch(e){ return null; }
+}
+function setDeviceSkin(id){
+  try {
+    if(id) localStorage.setItem(SKIN_KEY, id);
+    else localStorage.removeItem(SKIN_KEY);
+  } catch(e){}
+}
+function curSkin(){ return deviceSkin() || suspectSkin() || fileSkin(); }
+function setThemeColor(c){
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', c);
+}
+/* 고른 테마를 손님 화면에 입힌다 (관리자 화면은 그대로) */
+function applySkin(){
+  const id = curSkin();
+  const ph = $('#phone');
+  ph.classList.toggle('skin-ios', id === 'ios');
+  ph.classList.toggle('skin-sam', id === 'sam');
+  if(!adminOpen) setThemeColor(skinById(id).bar);
 }
 
 /* ---------- 손님 화면 전체 ---------- */
-/* PC(넓은 화면 + 마우스) : 관리자 화면을 2단으로 펼친다 */
-function isWide(){ return window.matchMedia('(min-width:1000px) and (pointer:fine)').matches; }
-
 function renderGuest(){
-  $('#padPane').classList.toggle('on', tab === 'pad');
-  $('#recentPane').classList.toggle('on', tab === 'recent');
-  $('#contactPane').classList.toggle('on', tab === 'contact');
-  $$('.nav-item').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const skin = curSkin();
+  applySkin();
+  /* 삼성 모양에는 즐겨찾기·음성 메일 탭이 없다 */
+  if(skin === 'sam' && (tab === 'fav' || tab === 'vm')) tab = 'recent';
 
-  /* 상단 아이콘은 탭에 따라 달라진다 */
-  $('#icSort').hidden  = (tab !== 'recent');
-  $('#icPlus').hidden  = (tab !== 'contact');
-
-  if(tab === 'pad') renderPad();
-  if(tab === 'recent') renderRecents();
-  if(tab === 'contact') renderContacts();
-
+  if(skin === 'sam'){
+    $('#sPadPane').classList.toggle('on', tab === 'pad');
+    $('#sRecentPane').classList.toggle('on', tab === 'recent');
+    $('#sContactPane').classList.toggle('on', tab === 'contact');
+    $$('.s-nav').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    $('#sIcSort').hidden = (tab !== 'recent');
+    $('#sIcPlus').hidden = (tab !== 'contact');
+    if(tab === 'recent') renderSamRecents();
+    if(tab === 'contact') renderSamContacts();
+    if(tab === 'pad') renderSamPad();
+    closeDetail();
+  } else {
+    $('#favScreen').classList.toggle('on', tab === 'fav');
+    $('#recentScreen').classList.toggle('on', tab === 'recent');
+    $('#contactScreen').classList.toggle('on', tab === 'contact');
+    $('#padScreen').classList.toggle('on', tab === 'pad');
+    $('#vmScreen').classList.toggle('on', tab === 'vm');
+    $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    $$('#segRecent div').forEach(d => d.classList.toggle('on', d.dataset.f === recFilter));
+    if(tab === 'recent') renderRecents();
+    if(tab === 'contact') renderContacts();
+    if(tab === 'pad') renderPad();
+    renderDetail();
+  }
   $('#modePill').classList.toggle('show', isAdmin && !adminOpen);
 }
 
@@ -1458,38 +1922,28 @@ function renderGuest(){
 function openAdmin(){
   isAdmin = true; adminOpen = true;
   $('#adminOverlay').classList.add('active');
-  renderAdmin();
-  renderGuest();
+  renderAdmin(); renderGuest();
 }
 function closeAdmin(guest){
   adminOpen = false;
   if(guest) isAdmin = false;
   $('#adminOverlay').classList.remove('active');
-  markSeen();
-  renderGuest();
+  markSeen(); renderGuest();
 }
-
-const SEC_NAME = { recents:'최근기록', contacts:'연락처' };
+const SEC_NAME = { recents:'최근 통화', contacts:'연락처' };
 function renderAdmin(){
   const body = $('#adminBody'), L = $('#aLeft'), R = $('#aRight');
   const keepBody = body.scrollTop, keepL = L.scrollTop, keepR = R.scrollTop;
-  enforceBranchLock();          /* 잠긴 지점 밖으로는 나가지 못한다 */
+  enforceBranchLock();
   const sus = findSus();
   if(!sus) adminSection = '';
-
   body.classList.toggle('sec-open', !!adminSection);
-  $('#adminTitle').textContent = sus
-    ? (adminSection ? SEC_NAME[adminSection] : '용의자 편집')
-    : '관리자';
-
+  $('#adminTitle').textContent = sus ? (adminSection ? SEC_NAME[adminSection] : '용의자 편집') : '관리자';
   L.innerHTML = sus ? susLeftHtml(sus) : treeHtml();
   R.innerHTML = sus ? sectionHtml(sus)
-    : '<div class="pane-empty">왼쪽에서 용의자를 고르면<br>여기에서 최근기록·연락처를 고칠 수 있습니다.</div>';
-
+    : '<div class="pane-empty">왼쪽에서 용의자를 고르면<br>여기에서 최근 통화·연락처를 고칠 수 있습니다.</div>';
   body.scrollTop = keepBody; L.scrollTop = keepL; R.scrollTop = keepR;
 }
-
-/* ----- 폴더(분류) 화면 ----- */
 function crumbHtml(){
   const c1 = findC1(), c2 = findC2(), s = findSus();
   let txt = '전체';
@@ -1503,7 +1957,6 @@ function crumbHtml(){
 function treeHtml(){
   const c1 = findC1(), c2 = findC2();
   let inner = '', addLabel = '', addAct = '';
-
   if(!c1){
     inner = data.tree.length
       ? data.tree.map((n, i) => nodeRowHtml(n, i, data.tree.length, 'c1',
@@ -1518,11 +1971,10 @@ function treeHtml(){
   } else {
     inner = c2.suspects.length
       ? c2.suspects.map((n, i) => nodeRowHtml(n, i, c2.suspects.length, 'sus',
-          '최근기록 ' + n.recents.length + '개 · 연락처 ' + n.contacts.length + '명')).join('')
+          '통화 ' + n.recents.length + '개 · 연락처 ' + n.contacts.length + '명')).join('')
       : '<div class="hint">용의자가 없습니다. 아래에서 새 용의자를 만드세요.</div>';
     addLabel = '＋ 새 용의자'; addAct = 'addSus';
   }
-
   const cur = findSuspect(curSuspectId);
   return '' +
   '<div class="admin-section">' +
@@ -1534,14 +1986,14 @@ function treeHtml(){
         '다른 지점 내용은 보이지 않습니다.<br>바꾸려면 주소 끝에 <b>?reset=1</b> 을 붙여 다시 여세요.</div>'
       : '') +
     '<div class="hint">손님에게 넘기기 전에 위쪽 “손님 모드” 버튼을 눌러 주세요. ' +
-      '손님 모드에서는 ⋮ 버튼이 눌려도 아무 일도 하지 않습니다.</div>' +
+      '손님 모드에서는 “편집” 글씨를 눌러도 아무 일도 하지 않습니다.</div>' +
   '</div>' +
   '<div class="admin-section">' +
     '<h3>분류 (지점 › 테마 › 용의자)</h3>' +
-    crumbHtml() +
-    '<div>' + inner + '</div>' +
+    crumbHtml() + '<div>' + inner + '</div>' +
     '<button class="btn btn-yellow btn-block" data-act="' + addAct + '">' + addLabel + '</button>' +
   '</div>' +
+  skinHtml(null) +
   toolsHtml();
 }
 function nodeRowHtml(n, i, total, kind, sub){
@@ -1564,12 +2016,8 @@ function nodeRowHtml(n, i, total, kind, sub){
     '</div>' +
   '</div>';
 }
-
-/* ----- 용의자 편집 화면 ----- */
-/* 왼쪽 칸 : 용의자 설정 + [최근기록 / 연락처] 고르기 */
 function susLeftHtml(s){
   const today = baseToday(s);
-  const real = todayStr();
   return '' +
   '<div class="admin-section">' +
     '<h3>용의자</h3>' +
@@ -1580,19 +2028,50 @@ function susLeftHtml(s){
       '<input type="text" inputmode="numeric" placeholder="비우면 폰의 실제 날짜" ' +
         'data-f="sus.today" value="' + esc(dateInputText(s.today)) + '"></div>' +
     '<div class="row-actions">' +
-      '<button class="btn btn-ghost btn-sm" data-act="todayReal">실제 오늘(' + real + ')로</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="todayReal">실제 오늘(' + todayStr() + ')로</button>' +
       '<button class="btn btn-yellow btn-sm" data-act="use" data-id="' + s.id + '">이 용의자로 보기</button>' +
     '</div>' +
-    '<div class="hint">최근기록의 날짜를 이 날짜와 비교해 <b>오늘 / 어제 / 9월 20일 일요일</b> 로 묶어 보여줍니다.<br>' +
+    '<div class="hint">최근 통화 오른쪽에 <b>오늘이면 시간 · 어제면 “어제” · 일주일 안이면 요일 · 그 전이면 날짜</b>로 표시됩니다.<br>' +
       '비워두면 폰의 실제 날짜를 오늘로 씁니다. (지금 기준: <b>' + esc(formatKoreanDate(today)) + '</b>)</div>' +
   '</div>' +
-
   '<div class="admin-section">' +
     '<h3>무엇을 고칠까요?</h3>' +
-    secItemHtml('recents', '최근기록', s.recents.length + '개') +
+    secItemHtml('recents', '최근 통화', s.recents.length + '개') +
     secItemHtml('contacts', '연락처', s.contacts.length + '명') +
-    '<div class="hint">고를 항목을 누르면 ' +
-      (isWide() ? '오른쪽 칸에서' : '편집 화면에서') + ' 내용을 고칠 수 있습니다.</div>' +
+    '<div class="hint">고를 항목을 누르면 ' + (isWide() ? '오른쪽 칸에서' : '편집 화면에서') + ' 내용을 고칠 수 있습니다.</div>' +
+  '</div>' +
+  skinHtml(s);
+}
+/* 테마 고르기 칸 — 용의자 편집(s 있음)과 도구(s 없음) 양쪽에서 쓴다 */
+function skinBtn(act, val, label, active){
+  return '<button class="btn btn-sm ' + (active ? 'btn-primary' : 'btn-ghost') +
+    '" data-act="' + act + '" data-v="' + val + '">' + label + '</button>';
+}
+function skinHtml(s){
+  const dev = deviceSkin(), sus = suspectSkin(), file = fileSkin(), now = curSkin();
+  const from = dev ? '이 폰 설정' : (sus ? '용의자 설정' : '파일 기본');
+  return '' +
+  '<div class="admin-section">' +
+    '<h3>테마 (화면 모양) <span class="rsub">지금: ' + esc(skinById(now).name) + ' · ' + from + '</span></h3>' +
+    '<div class="mini-label">파일 기본 — 배포하면 모든 폰에 이 모양으로 적용됩니다</div>' +
+    '<div class="row-actions">' +
+      skinBtn('skinFile','ios','아이폰', file === 'ios') +
+      skinBtn('skinFile','sam','삼성',   file === 'sam') +
+    '</div>' +
+    (s ? '<div class="mini-label" style="margin-top:12px">이 용의자만 (' + esc(s.name) + ')</div>' +
+         '<div class="row-actions">' +
+           skinBtn('skinSus','','파일 따름', !sus) +
+           skinBtn('skinSus','ios','아이폰', sus === 'ios') +
+           skinBtn('skinSus','sam','삼성',   sus === 'sam') +
+         '</div>' : '') +
+    '<div class="mini-label" style="margin-top:12px">이 폰에서만 — 이 기기에만 저장됩니다</div>' +
+    '<div class="row-actions">' +
+      skinBtn('skinDev','','설정 따름', !dev) +
+      skinBtn('skinDev','ios','아이폰', dev === 'ios') +
+      skinBtn('skinDev','sam','삼성',   dev === 'sam') +
+    '</div>' +
+    '<div class="hint">아이폰 모양은 즐겨찾기·음성 메일 탭과 상세 화면이, ' +
+      '삼성 모양은 날짜 묶음과 HD 표시가 함께 바뀝니다. 내용(통화·연락처)은 그대로입니다.</div>' +
   '</div>';
 }
 function secItemHtml(sec, name, sub){
@@ -1601,28 +2080,21 @@ function secItemHtml(sec, name, sub){
     '<div class="arrow">›</div>' +
   '</div>';
 }
-
-/* 오른쪽 칸 : 고른 항목(최근기록 / 연락처) 편집 */
 function sectionHtml(s){
-  if(!adminSection){
-    return '<div class="pane-empty">왼쪽에서 <b>최근기록</b> 또는 <b>연락처</b>를 고르세요.</div>';
-  }
-  const back = '<button class="btn btn-ghost btn-sm sec-back" data-act="secBack" ' +
-    'style="margin-bottom:12px">↑ 용의자로 돌아가기</button>';
+  if(!adminSection) return '<div class="pane-empty">왼쪽에서 <b>최근 통화</b> 또는 <b>연락처</b>를 고르세요.</div>';
+  const back = '<button class="btn btn-ghost btn-sm sec-back" data-act="secBack" style="margin-bottom:12px">↑ 용의자로 돌아가기</button>';
   const list = '<datalist id="ctNames">' +
-    s.contacts.map(p => '<option value="' + esc(p.name) + '"></option>').join('') +
-  '</datalist>';
-
+    s.contacts.map(p => '<option value="' + esc(p.name) + '"></option>').join('') + '</datalist>';
   if(adminSection === 'recents'){
     return back + list +
     '<div class="admin-section">' +
-      '<h3>최근기록 <span class="rsub">(' + esc(s.name) + ') · ' + s.recents.length + '개</span></h3>' +
+      '<h3>최근 통화 <span class="rsub">(' + esc(s.name) + ') · ' + s.recents.length + '개</span></h3>' +
       '<div class="hint" style="margin:-4px 0 12px">전화번호는 <b>연락처</b>에만 넣으면 됩니다. ' +
-        '기록의 이름이 연락처와 같으면 그 번호를 자동으로 씁니다.<br>' +
-        '연락처에 없는 사람(모르는 번호·스팸)일 때만 아래 번호칸에 직접 넣으세요.</div>' +
+        '이름이 연락처와 같으면 그 번호를 자동으로 씁니다.<br>' +
+        '연락처에 없는 사람(모르는 번호)일 때만 번호칸에 직접 넣으세요.</div>' +
       (s.recents.length ? s.recents.map((r, i) => recEditorHtml(s, r, i)).join('')
                         : '<div class="hint">기록이 없습니다.</div>') +
-      '<button class="btn btn-yellow btn-block" data-act="recAdd">＋ 기록 추가</button>' +
+      '<button class="btn btn-yellow btn-block" data-act="recAdd">＋ 통화 추가</button>' +
     '</div>';
   }
   return back + list +
@@ -1634,10 +2106,9 @@ function sectionHtml(s){
   '</div>';
 }
 function recEditorHtml(s, r, i){
-  const today = baseToday(s);
   const kinds = ['incoming','outgoing','missed','rejected','blocked'];
-  const opts = kinds.map(k => '<option value="' + k + '"' + (r.kind === k ? ' selected' : '') + '>' + KIND_NAME[k] + '</option>').join('');
-  const label = groupLabel(r.date, today) + ' ' + timeLabel(r.time);
+  const opts = kinds.map(k => '<option value="' + k + '"' + (r.kind === k ? ' selected' : '') + '>' + KIND_SHORT[k] + '</option>').join('');
+  const today = baseToday(s);
   return '' +
   '<div class="edit-row">' +
     '<div class="er">' +
@@ -1651,7 +2122,11 @@ function recEditorHtml(s, r, i){
       '<input class="w-date" type="text" inputmode="numeric" placeholder="날짜 20260504" data-f="rec.date" data-id="' + r.id + '" value="' + esc(dateInputText(r.date)) + '">' +
       '<input class="w-time" type="text" inputmode="numeric" placeholder="시간 1450" data-f="rec.time" data-id="' + r.id + '" value="' + esc(timeLabel(r.time)) + '">' +
       '<input class="w-cnt" type="number" min="1" title="통화 횟수" data-f="rec.count" data-id="' + r.id + '" value="' + r.count + '">' +
-      '<label class="ck"><input type="checkbox" data-f="rec.hd" data-id="' + r.id + '"' + (r.hd ? ' checked' : '') + '>HD</label>' +
+      '<label class="ck" title="삼성 모양에서만 보입니다"><input type="checkbox" data-f="rec.hd" data-id="' + r.id + '"' +
+        (r.hd ? ' checked' : '') + '>HD</label>' +
+    '</div>' +
+    '<div class="er">' +
+      '<input class="grow" type="text" placeholder="통화 시간 (예: 40분, 1분 5초 · 비우면 안 보임)" title="통화 시간" data-f="rec.dur" data-id="' + r.id + '" value="' + esc(r.dur || '') + '">' +
     '</div>' +
     '<div class="er-foot">' +
       '<button class="btn btn-ghost btn-sm" data-act="quick" data-id="' + r.id + '" data-d="0">오늘</button>' +
@@ -1662,16 +2137,16 @@ function recEditorHtml(s, r, i){
       (i < s.recents.length-1 ? '<button class="btn btn-ghost btn-sm" data-act="recMv" data-id="' + r.id + '" data-d="1">▼</button>' : '') +
       '<button class="btn btn-danger btn-sm" data-act="recDel" data-id="' + r.id + '">삭제</button>' +
     '</div>' +
-    '<div class="hint" style="margin-top:6px">손님 화면 표시: <b>' + esc(label) + '</b> · ' +
-      esc(recentName(s, r)) + ' · ' +
-      (recNumber(s, r) ? esc(fmtNum(recNumber(s, r))) + (r.number ? '' : ' <b>(연락처에서 가져옴)</b>')
-                       : '<b>번호 없음</b>') + '</div>' +
+    '<div class="hint" style="margin-top:6px">손님 화면 표시: <b>' + esc(recName(s, r)) + '</b> · ' +
+      esc(KIND_NAME[r.kind]) + ' · 오른쪽 <b>' + esc(rightLabel(r, today)) + '</b><br>' +
+      (recNumber(s, r) ? esc(fmtNum(recNumber(s, r))) + (r.number ? '' : ' <b>(연락처에서 가져옴)</b>') : '<b>번호 없음</b>') +
+    '</div>' +
   '</div>';
 }
 function conEditorHtml(s, p, i){
   const nums = p.numbers.map((n, ni) =>
     '<div class="er">' +
-      '<input style="flex:0 0 76px" type="text" placeholder="구분" data-f="num.label" data-id="' + p.id + '" data-ni="' + ni + '" value="' + esc(n.label) + '">' +
+      '<input style="flex:0 0 92px" type="text" placeholder="구분" data-f="num.label" data-id="' + p.id + '" data-ni="' + ni + '" value="' + esc(n.label) + '">' +
       '<input class="grow" type="text" inputmode="tel" placeholder="전화번호" data-f="num.number" data-id="' + p.id + '" data-ni="' + ni + '" value="' + esc(n.number) + '">' +
       (p.numbers.length > 1 ? '<button class="btn btn-danger btn-sm" data-act="numDel" data-id="' + p.id + '" data-ni="' + ni + '">✕</button>' : '') +
     '</div>').join('');
@@ -1680,7 +2155,7 @@ function conEditorHtml(s, p, i){
     '<div class="er">' +
       '<input class="grow" type="text" placeholder="이름" data-f="con.name" data-id="' + p.id + '" value="' + esc(p.name) + '">' +
     '</div>' +
-    '<div class="mini-label">전화번호</div>' +
+    '<div class="mini-label">전화번호 (구분은 휴대전화 / 집 / 직장 처럼 적습니다)</div>' +
     nums +
     '<div class="er-foot">' +
       '<button class="btn btn-ghost btn-sm" data-act="numAdd" data-id="' + p.id + '">＋ 번호</button>' +
@@ -1697,7 +2172,7 @@ function toolsHtml(){
     '<h3>도구</h3>' +
     '<button class="btn btn-primary btn-block" data-act="exportHtml">📦 배포용 index.html 만들기</button>' +
     '<div class="hint" style="margin-bottom:12px">지금 폰에 들어있는 내용을 그대로 담은 <b>새 index.html</b> 을 내려받습니다.<br>' +
-      '깃허브(또는 Netlify)에 올려둔 index.html 을 이 파일로 <b>덮어쓰면</b> 모든 폰이 이 내용으로 바뀝니다.</div>' +
+      '깃허브에 올려둔 index.html 을 이 파일로 <b>덮어쓰면</b> 모든 폰이 이 내용으로 바뀝니다.</div>' +
     '<div class="row-actions">' +
       '<button class="btn btn-ghost btn-sm" data-act="export">내용만 내보내기(.json)</button>' +
       '<button class="btn btn-ghost btn-sm" data-act="import">내용 불러오기</button>' +
@@ -1707,7 +2182,6 @@ function toolsHtml(){
   '</div>' +
   storageHtml();
 }
-/* 이 기기에 제대로 저장되고 있는지 한눈에 보여준다 */
 function storageHtml(){
   const bad = !storageOK || saveFailed;
   return '' +
@@ -1717,8 +2191,8 @@ function storageHtml(){
       ? '<div class="hint" style="color:#e0402e;margin:0 0 10px">이 기기에 내용이 저장되지 않고 있습니다. ' +
         '고친 내용이 앱을 껐다 켜면 사라집니다.<br>' +
         '· 시크릿(비공개) 탭이 아닌 <b>일반 탭</b>에서 열어 주세요.<br>' +
-        '· 브라우저 설정에서 <b>쿠키·사이트 데이터 차단</b>이 켜져 있지 않은지 확인하세요.<br>' +
-        '· 크롬 메뉴 → <b>앱 설치(홈 화면에 추가)</b> 로 설치해서 쓰면 가장 안전합니다.</div>'
+        '· 사파리 설정에서 <b>사이트 간 추적 방지 / 모든 쿠키 차단</b>이 켜져 있지 않은지 확인하세요.<br>' +
+        '· 공유 버튼 → <b>홈 화면에 추가</b> 로 설치해서 쓰면 가장 안전합니다.</div>'
       : '') +
     '<div class="kv">' +
       '저장소 : <b>' + (storageOK ? '사용 가능' : '사용 불가') + '</b>' +
@@ -1743,14 +2217,19 @@ function storageHtml(){
 function newSuspect(name){
   return {
     id: uid(), name: name || '새 용의자', today: '',
-    recents: [{ id: uid(), kind:'missed', name:'엄마', number:'', date:'', time:'10:24', count:1, hd:false }],
-    contacts: [{ id: uid(), name:'엄마', numbers:[{ label:'폰', number:'010-0000-0000' }] }]
+    recents: [{ id: uid(), kind:'missed', name:'엄마', number:'', date:'', time:'10:24', count:1 }],
+    contacts: [{ id: uid(), name:'엄마', numbers:[{ label:'휴대전화', number:'010-0000-0000' }] }]
   };
 }
 function uniqueName(list, base){
   let n = base, i = 2;
   while(list.indexOf(n) !== -1){ n = base + ' ' + i; i++; }
   return n;
+}
+function move(arr, id, d){
+  const i = arr.findIndex(x => x.id === id), j = i + d;
+  if(i < 0 || j < 0 || j >= arr.length) return;
+  const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
 }
 function adminClick(e){
   const btn = e.target.closest('[data-act]');
@@ -1766,7 +2245,7 @@ function adminClick(e){
     case 'openc2': treePath = [treePath[0], id]; adminSection = ''; renderAdmin(); return;
     case 'opensus':
       treePath = [treePath[0], treePath[1], id];
-      adminSection = isWide() ? 'recents' : '';   /* PC 는 오른쪽 칸을 바로 채운다 */
+      adminSection = isWide() ? 'recents' : '';
       renderAdmin(); return;
     case 'sec': adminSection = btn.dataset.sec; renderAdmin(); return;
     case 'secBack': adminSection = ''; renderAdmin(); return;
@@ -1780,7 +2259,6 @@ function adminClick(e){
     case 'addSus':
       c2.suspects.push(newSuspect(uniqueName(c2.suspects.map(x=>x.name), '새 용의자')));
       break;
-
     case 'ren': {
       const arr = kind === 'c1' ? data.tree : kind === 'c2' ? c1.children : c2.suspects;
       const node = arr.find(x => x.id === id);
@@ -1799,29 +2277,26 @@ function adminClick(e){
       const node = arr.find(x => x.id === id);
       const what = kind === 'c1' ? '지점' : kind === 'c2' ? '테마' : '용의자';
       askConfirm('“' + node.name + '” ' + what + '을(를) 삭제할까요?\n안에 든 내용도 함께 지워집니다.', () => {
-        const i = arr.findIndex(x => x.id === id);
-        arr.splice(i, 1);
-        if(!findSuspect(curSuspectId)){ const f = allSuspects()[0]; curSuspectId = f ? f.s.id : ''; saveLast(); }
+        arr.splice(arr.findIndex(x => x.id === id), 1);
+        if(!findSuspect(curSuspectId)){ const f = allowedSuspects()[0]; curSuspectId = f ? f.s.id : ''; saveLast(); }
         saveData(); renderAdmin(); renderGuest();
       });
       return;
     }
-    case 'use': {
-      curSuspectId = id; saveLast(); openContactId = ''; padNum = '';
+    case 'use':
+      curSuspectId = id; saveLast(); detailView = null; padNum = '';
       toast('손님 화면을 이 용의자로 바꿨습니다.');
       break;
-    }
+
+    case 'skinFile': data.skin = btn.dataset.v || 'ios'; break;
+    case 'skinSus':  if(s) s.skin = btn.dataset.v || ''; break;
+    case 'skinDev':  setDeviceSkin(btn.dataset.v || ''); break;
 
     case 'todayReal': s.today = todayStr(); break;
-
     case 'recAdd':
-      s.recents.unshift({ id: uid(), kind:'incoming', name:'', number:'', date:'', time:'12:00', count:1, hd:false });
+      s.recents.unshift({ id: uid(), kind:'incoming', name:'', number:'', date:'', time:'12:00', count:1 });
       break;
-    case 'recDel': {
-      const i = s.recents.findIndex(x => x.id === id);
-      s.recents.splice(i, 1);
-      break;
-    }
+    case 'recDel': s.recents.splice(s.recents.findIndex(x => x.id === id), 1); break;
     case 'recMv': move(s.recents, id, d); break;
     case 'quick': {
       const r = s.recents.find(x => x.id === id);
@@ -1829,17 +2304,13 @@ function adminClick(e){
       break;
     }
     case 'conAdd':
-      s.contacts.push({ id: uid(), name:'새 연락처', numbers:[{ label:'폰', number:'' }] });
+      s.contacts.push({ id: uid(), name:'새 연락처', numbers:[{ label:'휴대전화', number:'' }] });
       break;
-    case 'conDel': {
-      const i = s.contacts.findIndex(x => x.id === id);
-      s.contacts.splice(i, 1);
-      break;
-    }
+    case 'conDel': s.contacts.splice(s.contacts.findIndex(x => x.id === id), 1); break;
     case 'conMv': move(s.contacts, id, d); break;
     case 'numAdd': {
       const p = s.contacts.find(x => x.id === id);
-      p.numbers.push({ label:'폰', number:'' });
+      p.numbers.push({ label:'휴대전화', number:'' });
       break;
     }
     case 'numDel': {
@@ -1862,7 +2333,8 @@ function adminClick(e){
       askConfirm('이 폰에 저장된 내용을 지우고\n파일에 들어있는 내용으로 되돌릴까요?', () => {
         try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(VER_KEY); localStorage.removeItem(LAST_KEY); } catch(e){}
         data = clone(EMBEDDED_DATA); normalize(); saveData();
-        treePath = []; const f = allSuspects()[0]; curSuspectId = f ? f.s.id : ''; saveLast();
+        treePath = []; adminSection = '';
+        const f = allowedSuspects()[0]; curSuspectId = f ? f.s.id : ''; saveLast();
         renderAdmin(); renderGuest(); toast('파일 내용으로 되돌렸습니다.');
       });
       return;
@@ -1870,17 +2342,12 @@ function adminClick(e){
   }
   saveData(); renderAdmin(); renderGuest();
 }
-function move(arr, id, d){
-  const i = arr.findIndex(x => x.id === id);
-  const j = i + d;
-  if(i < 0 || j < 0 || j >= arr.length) return;
-  const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-}
 function adminInput(e){
   const el = e.target.closest('[data-f]');
   if(!el) return;
   const f = el.dataset.f, id = el.dataset.id;
   const s = findSus();
+  if(!s) return;
   let redraw = false;
 
   if(f === 'sus.name'){ s.name = el.value; redraw = true; }
@@ -1896,6 +2363,7 @@ function adminInput(e){
     const k = f.slice(4);
     if(k === 'hd') r.hd = el.checked;
     else if(k === 'count') r.count = Math.max(1, Number(el.value) || 1);
+    else if(k === 'dur') r.dur = el.value.trim();
     else if(k === 'date'){
       if(e.type !== 'change') return;
       const v = parseDateInput(el.value);
@@ -1923,15 +2391,11 @@ function adminInput(e){
   }
   else return;
 
-  saveData();
-  renderGuest();
+  saveData(); renderGuest();
   if(redraw && e.type === 'change') renderAdmin();
 }
 
-/* ----- 내보내기 / 불러오기 ----- */
-/* ----- 배포용 index.html 만들기 -----
-   지금 내용을 파일 안(EMBEDDED_DATA)에 심은 새 index.html 을 내려받는다.
-   서버에 올려둔 index.html 을 이 파일로 덮어쓰면 모든 폰이 같은 내용으로 맞춰진다. */
+/* ----- 배포용 index.html 만들기 ----- */
 const MARK_S = '/*__CS_DATA_START__';
 const MARK_E = '/*__CS_DATA_END__*/';
 function downloadFile(name, text, mime){
@@ -1947,20 +2411,21 @@ function newVersion(){
   return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + '-' +
          p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
 }
-/* 서버가 없을 때(파일을 직접 열었을 때)는 지금 열려 있는 화면의 소스를 쓴다 */
 function selfHtml(){
   const root = document.documentElement.cloneNode(true);
-  ['#recentList','#contactList','#aLeft','#aRight','#branchList'].forEach(sel => {
+  ['#recentList','#contactList','#aLeft','#aRight','#branchList','#detailBody','#padGrid',
+   '#sRecentList','#sContactList','#sPadGrid'].forEach(sel => {
     const el = root.querySelector(sel); if(el) el.innerHTML = '';
   });
   const off = (sel, cls) => { const el = root.querySelector(sel); if(el) el.classList.remove(cls); };
   off('#adminOverlay','active'); off('#adminBody','sec-open'); off('#pickBranch','show');
-  off('#modePill','show'); off('#confirmBox','show'); off('#toast','show'); off('#btnPadBack','on');
-  root.querySelectorAll('.pane.on, .nav-item.on').forEach(el => el.classList.remove('on'));
+  off('#modePill','show'); off('#confirmBox','show'); off('#toast','show');
+  off('#detail','on'); off('#btnPadBack','on'); off('#sBtnPadBack','on');
+  root.querySelectorAll('.screen.on, .tab.on, .s-pane.on, .s-nav.on').forEach(el => el.classList.remove('on'));
   const t = root.querySelector('#toast'); if(t) t.textContent = '';
-  const n = root.querySelector('#padNum'); if(n) n.textContent = '';
-  const sb = root.querySelector('#padSub'); if(sb) sb.textContent = '';
-  const g = root.querySelector('#padGrid'); if(g) g.innerHTML = '';
+  ['#padNum','#padSub','#sPadNum','#sPadSub'].forEach(sel => {
+    const el = root.querySelector(sel); if(el) el.textContent = '';
+  });
   return '<!DOCTYPE html>\n' + root.outerHTML + '\n';
 }
 function buildHtmlFrom(tpl){
@@ -1990,7 +2455,6 @@ function exportHtml(){
     .then(tpl => finishExportHtml(buildHtmlFrom(tpl)))
     .catch(() => finishExportHtml(buildHtmlFrom(selfHtml())));
 }
-
 function exportJson(){
   const blob = new Blob([JSON.stringify(data, null, 1)], { type:'application/json' });
   const a = document.createElement('a');
@@ -2009,8 +2473,8 @@ $('#fileIn').addEventListener('change', e => {
       const box = JSON.parse(rd.result);
       if(!box || !Array.isArray(box.tree)) throw new Error('형식이 다릅니다');
       data = box; normalize(); saveData();
-      treePath = [];
-      if(!findSuspect(curSuspectId)){ const a = allSuspects()[0]; curSuspectId = a ? a.s.id : ''; saveLast(); }
+      treePath = []; adminSection = '';
+      if(!findSuspect(curSuspectId)){ const a = allowedSuspects()[0]; curSuspectId = a ? a.s.id : ''; saveLast(); }
       renderAdmin(); renderGuest(); toast('내용을 불러왔습니다.');
     } catch(err){ toast('불러오지 못했습니다: ' + err.message); }
   };
@@ -2043,21 +2507,16 @@ $('#confirmYes').addEventListener('click', () => {
 /* ============================================================
    이벤트
    ============================================================ */
-$$('.nav-item').forEach(b => b.addEventListener('click', () => {
-  tab = b.dataset.tab;
+$$('.tab').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.t;
+  closeDetail();
   renderGuest();
 }));
-
-/* 창 크기가 바뀌면(폰 ↔ PC 2단) 다시 그린다 */
-let resizeTimer = null;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    renderGuest();
-    if(adminOpen) renderAdmin();
-  }, 120);
-});
-
+$$('#segRecent div').forEach(d => d.addEventListener('click', () => {
+  recFilter = d.dataset.f;
+  renderGuest();
+}));
+$('#detailBack').addEventListener('click', () => { closeDetail(); });
 $('#btnPadBack').addEventListener('click', () => { padNum = padNum.slice(0, -1); renderPad(); });
 let padHold = null;
 $('#btnPadBack').addEventListener('pointerdown', () => {
@@ -2066,33 +2525,54 @@ $('#btnPadBack').addEventListener('pointerdown', () => {
 ['pointerup','pointerleave','pointercancel'].forEach(ev =>
   $('#btnPadBack').addEventListener(ev, () => clearTimeout(padHold)));
 
-/* ⋮ : 관리자 상태에서만 관리자 패널로 들어간다 (손님 모드에서는 장식) */
-$('#icDots').addEventListener('click', () => { if(isAdmin) openAdmin(); });
+/* "편집" 글씨 : 관리자 상태에서만 관리자 화면으로 (손님 모드에서는 장식) */
+$('#navEdit').addEventListener('click', () => { if(isAdmin) openAdmin(); });
 
-/* 제목 "전화" 를 5초 길게 눌러 관리자 진입 */
+/* ---------- 삼성 모양 이벤트 ---------- */
+$$('.s-nav').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab;
+  renderGuest();
+}));
+$('#sIcDots').addEventListener('click', () => { if(isAdmin) openAdmin(); });
+$('#sBtnPadBack').addEventListener('click', () => { padNum = padNum.slice(0, -1); renderSamPad(); });
+let sPadHold = null;
+$('#sBtnPadBack').addEventListener('pointerdown', () => {
+  sPadHold = setTimeout(() => { padNum = ''; renderSamPad(); }, 600);
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev =>
+  $('#sBtnPadBack').addEventListener(ev, () => clearTimeout(sPadHold)));
+
+/* 큰 제목을 5초 길게 눌러 관리자 진입 */
 let holdTimer = null;
 function holdStart(){
   clearTimeout(holdTimer);
   holdTimer = setTimeout(() => { openAdmin(); toast('관리자 모드'); }, 5000);
 }
 function holdEnd(){ clearTimeout(holdTimer); }
-['pointerdown'].forEach(ev => $('#appTitle').addEventListener(ev, holdStart));
-['pointerup','pointerleave','pointercancel'].forEach(ev => $('#appTitle').addEventListener(ev, holdEnd));
-$('#appTitle').addEventListener('contextmenu', e => e.preventDefault());
+$$('.big-title, .s-title').forEach(el => {
+  el.addEventListener('pointerdown', holdStart);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => el.addEventListener(ev, holdEnd));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+});
 
-$('#adminGuest').addEventListener('click', () => { closeAdmin(true); toast('손님 모드'); });
+$('#adminGuest').addEventListener('click', () => { closeDetail(); closeAdmin(true); toast('손님 모드'); });
 $('#adminClose').addEventListener('click', () => closeAdmin(false));
 $('#adminBody').addEventListener('click', adminClick);
 $('#adminBody').addEventListener('input', adminInput);
 $('#adminBody').addEventListener('change', adminInput);
 
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { renderGuest(); if(adminOpen) renderAdmin(); }, 120);
+});
+
 /* ============================================================
    시작
    ============================================================ */
-/* 주소 끝에 ?reset=1 을 붙여 열면 이 기기에 저장된 내용·지점 설정·캐시를 모두 지운다 */
 function handleReset(){
   if(!/[?&]reset=1/.test(location.search)) return;
-  try { [STORE_KEY, VER_KEY, LAST_KEY, SEEN_KEY, RUN_KEY, BRANCH_KEY].forEach(k => localStorage.removeItem(k)); } catch(e){}
+  try { [STORE_KEY, VER_KEY, LAST_KEY, SEEN_KEY, RUN_KEY, BRANCH_KEY, SKIN_KEY].forEach(k => localStorage.removeItem(k)); } catch(e){}
   try { [LAST_KEY, BRANCH_KEY].forEach(k => { document.cookie = k + '=;path=/;max-age=0'; }); } catch(e){}
   try { if(window.caches && caches.keys) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); } catch(e){}
   try {
@@ -2107,13 +2587,11 @@ function boot(){
   loadData();
   loadBranch();
   buildPad();
+  buildSamPad();
 
-  /* 저장 내용을 지우지 말아 달라고 브라우저에 요청해 둔다 (모바일에서 특히 중요) */
-  try {
-    askPersist().then(refreshQuota).then(() => { if(adminOpen) renderAdmin(); });
-  } catch(e){}
+  try { askPersist().then(refreshQuota).then(() => { if(adminOpen) renderAdmin(); }); } catch(e){}
   if(!storageOK) setTimeout(() => toast('이 브라우저에 내용을 저장할 수 없습니다 — 일반 탭에서 열어 주세요.'), 800);
-  setTimeout(() => checkUpdate(false), 1200);   /* 서버에 새 파일이 있으면 받아서 다시 연다 */
+  setTimeout(() => checkUpdate(false), 1200);
 
   const last = readLast();
   if(last && findSuspect(last)) curSuspectId = last;
@@ -2122,22 +2600,16 @@ function boot(){
   const wide = isWide();
   renderGuest();
 
-  /* 폰에서 처음 켤 때는 이 폰이 쓸 지점을 먼저 고른다 (고르기 전에는 내용이 보이지 않는다) */
   if(!wide && !lockedC1() && (data.tree || []).length){ renderBranchPicker(); return; }
-
-  /* 처음 설치한 기기, 또는 PC(편집용)에서는 관리자 화면으로 시작한다 */
   if(isFirstRun() || wide) openAdmin();
 }
 boot();
 
-/* 서비스워커 (오프라인 실행용) */
 if('serviceWorker' in navigator && location.protocol !== 'file:'){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js?v=' + encodeURIComponent(DATA_VERSION)).catch(() => {});
   });
 }
 </script>
-
-
-
-</body></html>
+</body>
+</html>
